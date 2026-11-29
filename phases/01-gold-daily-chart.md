@@ -14,7 +14,7 @@
   - Files: package.json (new), package-lock.json (new), tsconfig.json (new), .gitignore (new), index.html (new), src/main.ts (new), src/candles/Candle.ts (new), src/candles/TimeSeriesResponse.ts (new), src/candles/toUtcSeconds.ts (new), src/candles/toUtcSeconds.test.ts (new), src/candles/parseTimeSeries.ts (new), src/candles/parseTimeSeries.test.ts (new)
   - Do: exact pinned dev dependencies (typescript 7.0.2, vite 8.4.0, vitest 5.1.2) and lightweight-charts 5.3.0; scripts `dev`, `build` (`tsc --noEmit && vite build`), `test` (`vitest run`). `toUtcSeconds` turns `YYYY-MM-DD` or `YYYY-MM-DD HH:mm:ss` (UTC) into Unix seconds. `parseTimeSeries` maps a `status: "ok"` body's `values` to `Candle` (numbers, order kept); a `status: "error"` body throws an Error with the provider message.
   - Done when: `npm test` passes `toUtcSeconds` (date-only and date-time cases) and `parseTimeSeries` (string→number, oldest-first order kept, error body throws); `npm run build` exits 0.
-- [ ] **T01.2 Fetch XAU/USD candles** — Covers: F1-AC3
+- [x] **T01.2 Fetch XAU/USD candles** — Covers: F1-AC3
   - Files: src/candles/IHttpGet.ts (new), src/candles/HttpGet.ts (new), src/candles/HttpGet.test.ts (new), src/candles/IFetchCandles.ts (new), src/candles/FetchCandles.ts (new), src/candles/FetchCandles.test.ts (new)
   - Do: `HttpGet` takes an injected `fetch` and returns the parsed JSON body (any HTTP status — the body carries the error). `FetchCandles` depends on `IHttpGet`, builds the discovery recipe URL (XAU/USD, 1day, outputsize 500, order asc, timezone UTC, key URL-encoded) and returns `parseTimeSeries(body)`.
   - Done when: `npm test` passes `HttpGet` (returns JSON for 200 and for 401 bodies) and `FetchCandles` (exact URL parameters, encoded key, candles returned).
