@@ -10,7 +10,7 @@
 3. Expect XAU/USD daily candles filling the page, oldest on the left; mouse wheel zooms, drag pans; the last candle matches the latest XAU/USD daily bar on twelvedata.com.
 
 ## Tasks
-- [ ] **T01.1 Project skeleton and candle parsing** — Covers: TECH-SPEC Stack + Testing, F1-AC3
+- [x] **T01.1 Project skeleton and candle parsing** — Covers: TECH-SPEC Stack + Testing, F1-AC3
   - Files: package.json (new), package-lock.json (new), tsconfig.json (new), .gitignore (new), index.html (new), src/main.ts (new), src/candles/Candle.ts (new), src/candles/TimeSeriesResponse.ts (new), src/candles/toUtcSeconds.ts (new), src/candles/toUtcSeconds.test.ts (new), src/candles/parseTimeSeries.ts (new), src/candles/parseTimeSeries.test.ts (new)
   - Do: exact pinned dev dependencies (typescript 7.0.2, vite 8.4.0, vitest 5.1.2) and lightweight-charts 5.3.0; scripts `dev`, `build` (`tsc --noEmit && vite build`), `test` (`vitest run`). `toUtcSeconds` turns `YYYY-MM-DD` or `YYYY-MM-DD HH:mm:ss` (UTC) into Unix seconds. `parseTimeSeries` maps a `status: "ok"` body's `values` to `Candle` (numbers, order kept); a `status: "error"` body throws an Error with the provider message.
   - Done when: `npm test` passes `toUtcSeconds` (date-only and date-time cases) and `parseTimeSeries` (string→number, oldest-first order kept, error body throws); `npm run build` exits 0.
