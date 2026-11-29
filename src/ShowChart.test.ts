@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Candle } from "./candles/Candle";
 import { CandleLoadError } from "./candles/CandleLoadError";
+import type { ChartState } from "./ChartState";
 import type { IFetchCandles } from "./candles/IFetchCandles";
 import type { Timeframe } from "./candles/Timeframe";
 import type { IDrawCandles } from "./chart/IDrawCandles";
@@ -57,6 +58,7 @@ function setup(key: string | null, failure?: Error) {
     drawCandles: new FakeDrawCandles(),
     keyForm: new FakeToggleKeyForm(),
     message: new FakeShowMessage(),
+    state: { candles: [], indicators: [], nextId: 1 } as ChartState,
   };
   const showChart = new ShowChart(
     new FakeReadApiKey(key),
@@ -64,6 +66,7 @@ function setup(key: string | null, failure?: Error) {
     parts.drawCandles,
     parts.keyForm,
     parts.message,
+    parts.state,
   );
   return { ...parts, showChart };
 }
@@ -78,6 +81,24 @@ describe("ShowChart", () => {
     expect(fetchCandles.keys).toEqual(["abc"]);
     expect(drawCandles.drawn).toEqual([candles]);
     expect(message.texts).toEqual([""]);
+  });
+
+  it("stores the loaded candles in the chart state", async () => {
+    const { showChart, state } = setup("abc");
+
+    await showChart.execute("1day");
+
+    expect(state.candles).toEqual(candles);
+  });
+
+  it("keeps the previous candles in the state when loading fails", async () => {
+    const { showChart, state } = setup("abc", new CandleLoadError("network", "x"));
+    const previous = [{ time: 1, open: 1, high: 1, low: 1, close: 1 }];
+    state.candles = previous;
+
+    await showChart.execute("1day");
+
+    expect(state.candles).toBe(previous);
   });
 
   it("fetches candles for the requested timeframe", async () => {

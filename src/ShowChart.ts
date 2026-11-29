@@ -1,4 +1,5 @@
 import { CandleLoadError } from "./candles/CandleLoadError";
+import type { ChartState } from "./ChartState";
 import type { IFetchCandles } from "./candles/IFetchCandles";
 import type { Timeframe } from "./candles/Timeframe";
 import type { IDrawCandles } from "./chart/IDrawCandles";
@@ -15,6 +16,7 @@ export class ShowChart implements IShowChart {
     private readonly drawCandles: IDrawCandles,
     private readonly toggleKeyForm: IToggleKeyForm,
     private readonly showMessage: IShowMessage,
+    private readonly state: ChartState,
   ) {}
 
   async execute(timeframe: Timeframe): Promise<void> {
@@ -25,7 +27,9 @@ export class ShowChart implements IShowChart {
     }
     this.toggleKeyForm.execute(false);
     try {
-      this.drawCandles.execute(await this.fetchCandles.execute(apiKey, timeframe));
+      const candles = await this.fetchCandles.execute(apiKey, timeframe);
+      this.state.candles = candles;
+      this.drawCandles.execute(candles);
       this.showMessage.execute("");
     } catch (error) {
       this.showMessage.execute(describeLoadError(error));

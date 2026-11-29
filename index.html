@@ -9,8 +9,10 @@
       body { display: flex; flex-direction: column; }
       #toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; }
       #toolbar strong { margin-right: 8px; }
-      form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
-      form[hidden] { display: none; }
+      #key-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
+      #key-form[hidden] { display: none; }
+      #indicator-form { display: flex; gap: 6px; align-items: center; margin-left: 16px; }
+      #indicator-period { width: 4em; }
       #message { padding: 8px 12px; background: #fdecea; color: #8a1c13; border-bottom: 1px solid #f5c2bd; }
       #message[hidden] { display: none; }
       #chart { flex: 1; min-height: 0; }
@@ -26,6 +28,14 @@
         <option value="1day" selected>1D</option>
         <option value="1week">1W</option>
       </select>
+      <form id="indicator-form">
+        <label for="indicator-kind">Indicator</label>
+        <select id="indicator-kind">
+          <option value="sma">SMA</option>
+        </select>
+        <input id="indicator-period" type="number" step="1" value="20" aria-label="Period" />
+        <button type="submit">Add</button>
+      </form>
     </header>
     <form id="key-form" hidden>
       <label for="api-key">Twelve Data API key</label>
