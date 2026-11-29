@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F2-AC2
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; add SMA 20.
@@ -20,3 +20,7 @@
   - Done when: `npm test` passes; `npm run build` exits 0 (the `Record<IndicatorKind, …>` maps fail to compile if a kind is missing).
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): after SMA 20, picking EMA set the period field to 50; Add drew an orange "EMA 50" line next to the blue "SMA 20". Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Plan amendment during T06.2: `src/chart/DrawIndicators.test.ts` also needed an `ema` entry in its fake calculator map (the `Record<IndicatorKind, …>` type enforces one per kind, as intended).
