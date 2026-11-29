@@ -13,7 +13,7 @@
   - Files: src/indicators/calculateSma.ts (new), src/indicators/calculateSma.test.ts (new)
   - Do: `calculateSma(closes, period)` returns one value per close: `null` for the first `period - 1`, then the mean of the last `period` closes.
   - Done when: `npm test` passes `calculateSma` (first 19 of SMA(20) are null; values match a reference computed independently in Python to 1e-6; closes 1..30 give 10.5 at index 19 and 20.5 at index 29).
-- [ ] **T05.2 Draw indicators on the chart** — Covers: F2-AC1
+- [x] **T05.2 Draw indicators on the chart** — Covers: F2-AC1
   - Files: src/indicators/IndicatorKind.ts (new), src/indicators/Indicator.ts (new), src/indicators/Calculate.ts (new), src/indicators/indicatorLabel.ts (new), src/indicators/indicatorLabel.test.ts (new), src/chart/toLineData.ts (new), src/chart/toLineData.test.ts (new), src/chart/IDrawIndicators.ts (new), src/chart/DrawIndicators.ts (new), src/chart/DrawIndicators.test.ts (new)
   - Do: `Indicator` is `{ id, kind, period }`; `Calculate` is the calculator function type. `indicatorLabel` gives "SMA 20". `toLineData` pairs candle times with values, skipping nulls. `DrawIndicators` takes the chart and a calculator per kind; each run removes the series it drew before and adds one line series per indicator (title = label, colour from a short fixed palette) with its calculated data.
   - Done when: `npm test` passes `indicatorLabel`, `toLineData` (nulls skipped, times kept) and `DrawIndicators` (one line per indicator with label and data; a second run removes the first run's series).
