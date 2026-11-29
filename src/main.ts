@@ -26,6 +26,7 @@ const selectedTimeframe = () => timeframeSelect.value as Timeframe;
 const priceChart = createPriceChart(createChart, document.getElementById("chart")!);
 const state: ChartState = { candles: [], indicators: [], nextId: 1 };
 const showMessage = new ShowMessage(document.getElementById("message")!);
+const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
 
 const showChart = new ShowChart(
   new ReadApiKey(localStorage),
@@ -34,6 +35,7 @@ const showChart = new ShowChart(
   new ToggleKeyForm(keyForm),
   showMessage,
   state,
+  drawIndicators,
 );
 
 const submitApiKey = new SubmitApiKey(new SaveApiKey(localStorage), showChart);
@@ -47,7 +49,6 @@ const indicatorForm = document.getElementById("indicator-form") as HTMLFormEleme
 const indicatorKind = document.getElementById("indicator-kind") as HTMLSelectElement;
 const indicatorPeriod = document.getElementById("indicator-period") as HTMLInputElement;
 const indicatorList = document.getElementById("indicator-list")!;
-const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
 const renderIndicatorList = new RenderIndicatorList(indicatorList);
 const addIndicator = new AddIndicator(state, drawIndicators, renderIndicatorList, showMessage);
 const removeIndicator = new RemoveIndicator(state, drawIndicators, renderIndicatorList);

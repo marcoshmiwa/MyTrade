@@ -5,6 +5,8 @@ import type { ChartState } from "./ChartState";
 import type { IFetchCandles } from "./candles/IFetchCandles";
 import type { Timeframe } from "./candles/Timeframe";
 import type { IDrawCandles } from "./chart/IDrawCandles";
+import type { IDrawIndicators } from "./chart/IDrawIndicators";
+import type { Indicator } from "./indicators/Indicator";
 import type { IReadApiKey } from "./settings/IReadApiKey";
 import { ShowChart } from "./ShowChart";
 import type { IShowMessage } from "./ui/IShowMessage";
@@ -38,6 +40,13 @@ class FakeDrawCandles implements IDrawCandles {
   }
 }
 
+class FakeDrawIndicators implements IDrawIndicators {
+  calls: { candles: Candle[]; indicators: Indicator[] }[] = [];
+  execute(data: Candle[], indicators: Indicator[]): void {
+    this.calls.push({ candles: data, indicators });
+  }
+}
+
 class FakeToggleKeyForm implements IToggleKeyForm {
   visible: boolean[] = [];
   execute(visible: boolean): void {
@@ -58,7 +67,8 @@ function setup(key: string | null, failure?: Error) {
     drawCandles: new FakeDrawCandles(),
     keyForm: new FakeToggleKeyForm(),
     message: new FakeShowMessage(),
-    state: { candles: [], indicators: [], nextId: 1 } as ChartState,
+    state: { candles: [], indicators: [{ id: 1, kind: "sma", period: 20 }], nextId: 2 } as ChartState,
+    drawIndicators: new FakeDrawIndicators(),
   };
   const showChart = new ShowChart(
     new FakeReadApiKey(key),
@@ -67,6 +77,7 @@ function setup(key: string | null, failure?: Error) {
     parts.keyForm,
     parts.message,
     parts.state,
+    parts.drawIndicators,
   );
   return { ...parts, showChart };
 }
@@ -89,6 +100,22 @@ describe("ShowChart", () => {
     await showChart.execute("1day");
 
     expect(state.candles).toEqual(candles);
+  });
+
+  it("redraws the active indicators on the newly loaded candles", async () => {
+    const { showChart, drawIndicators, state } = setup("abc");
+
+    await showChart.execute("1h");
+
+    expect(drawIndicators.calls).toEqual([{ candles, indicators: state.indicators }]);
+  });
+
+  it("does not redraw indicators when loading fails", async () => {
+    const { showChart, drawIndicators } = setup("abc", new CandleLoadError("network", "x"));
+
+    await showChart.execute("1h");
+
+    expect(drawIndicators.calls).toEqual([]);
   });
 
   it("keeps the previous candles in the state when loading fails", async () => {
