@@ -1,18 +1,28 @@
-import { type IChartApi, LineSeries } from "lightweight-charts";
+import { type AutoscaleInfo, type IChartApi, LineSeries } from "lightweight-charts";
 import { describe, expect, it } from "vitest";
 import { DrawIndicators } from "./DrawIndicators";
 
-type FakeSeries = { options: Record<string, unknown>; data: unknown[] };
+type FakeSeries = {
+  options: Record<string, unknown>;
+  pane: number | undefined;
+  data: unknown[];
+  priceLines: { price: number }[];
+};
 
 class FakeChart {
   added: { definition: unknown; series: FakeSeries }[] = [];
   removed: FakeSeries[] = [];
-  addSeries(definition: unknown, options: Record<string, unknown>) {
-    const series: FakeSeries & { setData(data: unknown[]): void } = {
+  addSeries(definition: unknown, options: Record<string, unknown>, pane?: number) {
+    const series: FakeSeries & { setData(data: unknown[]): void; createPriceLine(line: { price: number }): void } = {
       options,
+      pane,
       data: [],
+      priceLines: [],
       setData(data) {
         this.data = data;
+      },
+      createPriceLine(line) {
+        this.priceLines.push(line);
       },
     };
     this.added.push({ definition, series });
@@ -31,6 +41,7 @@ function setup() {
   const draw = new DrawIndicators(chart as unknown as Pick<IChartApi, "addSeries" | "removeSeries">, {
     sma: lastTwoSum,
     ema: lastTwoSum,
+    rsi: lastTwoSum,
   });
   return { chart, draw };
 }
@@ -81,5 +92,28 @@ describe("DrawIndicators", () => {
 
     expect(chart.removed).toEqual([first]);
     expect(chart.added).toHaveLength(1);
+  });
+
+  it("draws RSI in the panel below with a fixed 0-100 scale and guide lines at 30 and 70", () => {
+    const { chart, draw } = setup();
+
+    draw.execute(candles, [{ id: 1, kind: "rsi", period: 14 }]);
+
+    const rsi = chart.added[0].series;
+    const provider = rsi.options.autoscaleInfoProvider as () => AutoscaleInfo;
+    expect(rsi.pane).toBe(1);
+    expect(provider().priceRange).toEqual({ minValue: 0, maxValue: 100 });
+    expect(rsi.priceLines.map((line) => line.price)).toEqual([30, 70]);
+  });
+
+  it("keeps moving averages on the price pane without guide lines or a fixed scale", () => {
+    const { chart, draw } = setup();
+
+    draw.execute(candles, [{ id: 1, kind: "sma", period: 2 }]);
+
+    const sma = chart.added[0].series;
+    expect(sma.pane).toBe(0);
+    expect(sma.options.autoscaleInfoProvider).toBeUndefined();
+    expect(sma.priceLines).toEqual([]);
   });
 });

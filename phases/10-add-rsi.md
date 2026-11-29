@@ -14,7 +14,7 @@
   - Files: src/indicators/calculateRsi.ts (new), src/indicators/calculateRsi.test.ts (new), src/indicators/rsiFromAverages.ts (new), src/indicators/rsiFromAverages.test.ts (new)
   - Do: Wilder's RSI: `null` for the first `period` closes; at index `period` the average gain/loss of the first `period` changes; then `avg = (prev·(period−1) + current)/period`; `RSI = 100 − 100/(1 + avgGain/avgLoss)`, and 100 when the average loss is 0.
   - Done when: `npm test` passes `calculateRsi` (first 14 of RSI(14) null; values match a reference computed independently in Python to 1e-6; all values within 0–100; only gains → 100; fewer closes than period + 1 → all null).
-- [ ] **T10.2 Draw RSI in its own panel** — Covers: F3-AC1
+- [x] **T10.2 Draw RSI in its own panel** — Covers: F3-AC1
   - Files: src/indicators/IndicatorKind.ts, src/indicators/defaultPeriods.ts, src/indicators/indicatorLayouts.ts (new), src/chart/DrawIndicators.ts, src/chart/DrawIndicators.test.ts, src/main.ts, index.html
   - Do: `IndicatorKind` adds `"rsi"` (default period 14). `indicatorLayouts` is a data map per kind: pane (0 = price, 1 = below), optional fixed range and guide-line prices — SMA/EMA on pane 0; RSI on pane 1 with range 0–100 and guides 30/70. `DrawIndicators` adds each line to its kind's pane, fixes the scale when a range is set, and draws dashed guide lines. `index.html` adds the RSI option; `main.ts` registers `calculateRsi`.
   - Done when: `npm test` passes `DrawIndicators` (RSI on pane 1 with 0–100 autoscale and price lines at 30 and 70; SMA stays on pane 0 without guides); `npm run build` exits 0.

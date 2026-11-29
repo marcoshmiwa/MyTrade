@@ -8,6 +8,7 @@ import { createPriceChart } from "./chart/createPriceChart";
 import { DrawCandles } from "./chart/DrawCandles";
 import { DrawIndicators } from "./chart/DrawIndicators";
 import { calculateEma } from "./indicators/calculateEma";
+import { calculateRsi } from "./indicators/calculateRsi";
 import { calculateSma } from "./indicators/calculateSma";
 import { defaultPeriods } from "./indicators/defaultPeriods";
 import type { IndicatorKind } from "./indicators/IndicatorKind";
@@ -26,7 +27,7 @@ const selectedTimeframe = () => timeframeSelect.value as Timeframe;
 const priceChart = createPriceChart(createChart, document.getElementById("chart")!);
 const state: ChartState = { candles: [], indicators: [], nextId: 1 };
 const showMessage = new ShowMessage(document.getElementById("message")!);
-const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
+const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi });
 
 const showChart = new ShowChart(
   new ReadApiKey(localStorage),
