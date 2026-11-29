@@ -11,6 +11,7 @@ import { calculateEma } from "./indicators/calculateEma";
 import { calculateSma } from "./indicators/calculateSma";
 import { defaultPeriods } from "./indicators/defaultPeriods";
 import type { IndicatorKind } from "./indicators/IndicatorKind";
+import { RemoveIndicator } from "./RemoveIndicator";
 import { ReadApiKey } from "./settings/ReadApiKey";
 import { SaveApiKey } from "./settings/SaveApiKey";
 import { ShowChart } from "./ShowChart";
@@ -48,6 +49,14 @@ const indicatorList = document.getElementById("indicator-list")!;
 const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
 const renderIndicatorList = new RenderIndicatorList(indicatorList);
 const addIndicator = new AddIndicator(state, drawIndicators, renderIndicatorList);
+const removeIndicator = new RemoveIndicator(state, drawIndicators, renderIndicatorList);
+
+indicatorList.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-remove]");
+  if (button) {
+    removeIndicator.execute(Number(button.dataset.remove));
+  }
+});
 
 indicatorKind.addEventListener("change", () => {
   indicatorPeriod.value = String(defaultPeriods[indicatorKind.value as IndicatorKind]);

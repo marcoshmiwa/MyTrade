@@ -14,7 +14,7 @@
   - Files: src/ui/indicatorListHtml.ts (new), src/ui/indicatorListHtml.test.ts (new), src/ui/IRenderIndicatorList.ts (new), src/ui/RenderIndicatorList.ts (new), src/ui/RenderIndicatorList.test.ts (new), src/AddIndicator.ts, src/AddIndicator.test.ts, src/main.ts, index.html
   - Do: `indicatorListHtml` returns one `<li>` per indicator with its label and a ✕ button carrying `data-remove="<id>"` and an aria-label (only numbers and fixed kind names reach the HTML). `RenderIndicatorList` sets it on the injected list element. `AddIndicator` re-renders the list after drawing. `index.html` adds the list to the toolbar.
   - Done when: `npm test` passes `indicatorListHtml` (label, id, aria-label; empty list → ""), `RenderIndicatorList` and `AddIndicator` (list rendered with all indicators); `npm run build` exits 0.
-- [ ] **T07.2 Remove an indicator** — Covers: F2-AC3
+- [x] **T07.2 Remove an indicator** — Covers: F2-AC3
   - Files: src/IRemoveIndicator.ts (new), src/RemoveIndicator.ts (new), src/RemoveIndicator.test.ts (new), src/main.ts
   - Do: `RemoveIndicator` drops the indicator with the given id from the state, redraws the remaining indicators on the current candles and re-renders the list. `main.ts` listens for clicks on the list's ✕ buttons.
   - Done when: `npm test` passes `RemoveIndicator` (only that id removed; others kept unchanged; draw and list called with the remaining indicators); `npm run build` exits 0.
