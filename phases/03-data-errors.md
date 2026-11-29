@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F1-AC5, F1-AC6
 - **Discovery:** discovery/twelve-data.md
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev`; in devtools run `localStorage.setItem("mytrade.apiKey", "wrong")` and reload.
@@ -21,3 +21,6 @@
   - Done when: `npm test` passes `ShowMessage`, `describeLoadError` (each reason) and `ShowChart` (invalid key → message + form, no draw; network/rate limit → message, no draw, form stays hidden; success → message cleared); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): key "bad" (401) → "Invalid API key…" message + key form, no candles; after a good load, a network failure → "Network error…" and a 429 → "…rate limit reached… Try again in a minute.", candles stay, form stays hidden. Live run with a real wrong key / offline: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
