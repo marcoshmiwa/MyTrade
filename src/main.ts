@@ -4,7 +4,9 @@ import { HttpGet } from "./candles/HttpGet";
 import { createPriceChart } from "./chart/createPriceChart";
 import { DrawCandles } from "./chart/DrawCandles";
 import { ReadApiKey } from "./settings/ReadApiKey";
+import { SaveApiKey } from "./settings/SaveApiKey";
 import { ShowChart } from "./ShowChart";
+import { SubmitApiKey } from "./SubmitApiKey";
 import { ToggleKeyForm } from "./ui/ToggleKeyForm";
 
 const keyForm = document.getElementById("key-form") as HTMLFormElement;
@@ -16,5 +18,12 @@ const showChart = new ShowChart(
   new DrawCandles(priceChart.candleSeries),
   new ToggleKeyForm(keyForm),
 );
+
+const submitApiKey = new SubmitApiKey(new SaveApiKey(localStorage), showChart);
+
+keyForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitApiKey.execute((document.getElementById("api-key") as HTMLInputElement).value);
+});
 
 showChart.execute();
