@@ -15,6 +15,7 @@ import { ReadApiKey } from "./settings/ReadApiKey";
 import { SaveApiKey } from "./settings/SaveApiKey";
 import { ShowChart } from "./ShowChart";
 import { SubmitApiKey } from "./SubmitApiKey";
+import { RenderIndicatorList } from "./ui/RenderIndicatorList";
 import { ShowMessage } from "./ui/ShowMessage";
 import { ToggleKeyForm } from "./ui/ToggleKeyForm";
 
@@ -43,7 +44,10 @@ keyForm.addEventListener("submit", (event) => {
 const indicatorForm = document.getElementById("indicator-form") as HTMLFormElement;
 const indicatorKind = document.getElementById("indicator-kind") as HTMLSelectElement;
 const indicatorPeriod = document.getElementById("indicator-period") as HTMLInputElement;
-const addIndicator = new AddIndicator(state, new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma }));
+const indicatorList = document.getElementById("indicator-list")!;
+const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
+const renderIndicatorList = new RenderIndicatorList(indicatorList);
+const addIndicator = new AddIndicator(state, drawIndicators, renderIndicatorList);
 
 indicatorKind.addEventListener("change", () => {
   indicatorPeriod.value = String(defaultPeriods[indicatorKind.value as IndicatorKind]);

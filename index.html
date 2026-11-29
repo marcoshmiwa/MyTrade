@@ -13,6 +13,9 @@
       #key-form[hidden] { display: none; }
       #indicator-form { display: flex; gap: 6px; align-items: center; margin-left: 16px; }
       #indicator-period { width: 4em; }
+      #indicator-list { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      #indicator-list li { display: flex; gap: 4px; align-items: center; padding: 2px 6px; border: 1px solid #ddd; border-radius: 4px; }
+      #indicator-list button { border: 0; background: none; cursor: pointer; padding: 0 2px; }
       #message { padding: 8px 12px; background: #fdecea; color: #8a1c13; border-bottom: 1px solid #f5c2bd; }
       #message[hidden] { display: none; }
       #chart { flex: 1; min-height: 0; }
@@ -37,6 +40,7 @@
         <input id="indicator-period" type="number" step="1" value="20" aria-label="Period" />
         <button type="submit">Add</button>
       </form>
+      <ul id="indicator-list"></ul>
     </header>
     <form id="key-form" hidden>
       <label for="api-key">Twelve Data API key</label>
