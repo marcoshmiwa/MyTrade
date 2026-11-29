@@ -123,6 +123,18 @@ describe("DrawIndicators", () => {
     expect(chart.added[0].series.scaleOptions).toEqual([{ scaleMargins: { top: 0.05, bottom: 0.05 } }]);
   });
 
+  it("removes the RSI series and draws nothing below the price when RSI is removed", () => {
+    const { chart, draw } = setup();
+    const sma = { id: 1, kind: "sma" as const, period: 2 };
+    draw.execute(candles, [sma, { id: 2, kind: "rsi", period: 14 }]);
+    const rsi = chart.added[1].series;
+
+    draw.execute(candles, [sma]);
+
+    expect(chart.removed).toContain(rsi);
+    expect(chart.added.slice(2).map((entry) => entry.series.pane)).toEqual([0]);
+  });
+
   it("keeps moving averages on the price pane without guide lines or a fixed scale", () => {
     const { chart, draw } = setup();
 

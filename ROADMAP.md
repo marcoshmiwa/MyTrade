@@ -45,7 +45,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: with SMA 20 on 1D, switching to 1h redraws the SMA on hourly candles.
   - **P10** F3-B1 · Add RSI panel — Covers: F3-AC1 · Discovery: — · Status: Done
     - Demo: adding RSI 14 shows a 0–100 panel with 30/70 lines under the chart.
-  - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Defined
+  - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Building
     - Demo: removing RSI makes the price chart fill the space again.
 
 ### M2 — Any market
