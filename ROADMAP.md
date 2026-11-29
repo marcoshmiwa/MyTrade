@@ -31,7 +31,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: in a fresh browser the key form appears; saving a key loads the chart.
   - **P03** F1-B5, F1-B6 · Show data errors — Covers: F1-AC5, F1-AC6 · Discovery: — · Status: Done
     - Demo: a wrong key shows "invalid key" and the form; loading while offline shows a network message.
-  - **P04** F1-B4 · Switch timeframe — Covers: F1-AC4 · Discovery: — · Status: Building
+  - **P04** F1-B4 · Switch timeframe — Covers: F1-AC4 · Discovery: — · Status: Done
     - Demo: clicking 1h / 4h / 1D / 1W reloads the chart with that timeframe.
   - **P05** F2-B1 · Add SMA — Covers: F2-AC1 · Discovery: — · Status: Defined
     - Demo: adding SMA 20 draws a line over the candles.

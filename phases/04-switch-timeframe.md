@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F1-AC4
 - **Discovery:** discovery/twelve-data.md
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; the toolbar shows a timeframe selector set to 1D.
@@ -20,3 +20,7 @@
   - Done when: `npm test` passes `createPriceChart` (options include `timeScale.timeVisible: true`); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): toolbar shows the selector at 1D; switching 1h → 1W → 4h made one request each with that `interval` and replaced the candles; on 1h, zooming in with the mouse wheel shows hour labels (12:00) — first run showed date-only labels, fixed by T04.2. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Lightweight Charts hides time of day by default (`timeScale.timeVisible: false`); intraday timeframes need it on.
