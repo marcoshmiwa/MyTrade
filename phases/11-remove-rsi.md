@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F3-AC2
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; add SMA 20 and RSI 14 (RSI panel appears below the price).
@@ -15,3 +15,6 @@
   - Done when: `npm test` passes `DrawIndicators` (after removing RSI: its series removed, remaining series all on pane 0); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): with SMA 20 and RSI 14 added, clicking ✕ on RSI 14 removed the RSI panel; the price chart with SMA 20 fills the space and the list shows only "SMA 20 ✕". Live-key run: `not run`.
+- **Vulnerability scan:** `npm audit`: 0 vulnerabilities (milestone close; lightweight-charts 5.3.0, typescript 7.0.2, vite 8.4.0, vitest 5.1.2 + transitive). Node.js runtime: not scanned.
+- **Notes:** none.

@@ -22,7 +22,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 
 ## Milestones
 ### M1 — Analyze gold with basic indicators
-- **Status:** Active
+- **Status:** Done
 - **Features:** F1, F2, F3
 - **Phases:**
   - **P01** F1-B3 · Gold 1D candlestick chart — Covers: F1-AC3 · Discovery: twelve-data · Status: Done
@@ -45,7 +45,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: with SMA 20 on 1D, switching to 1h redraws the SMA on hourly candles.
   - **P10** F3-B1 · Add RSI panel — Covers: F3-AC1 · Discovery: — · Status: Done
     - Demo: adding RSI 14 shows a 0–100 panel with 30/70 lines under the chart.
-  - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Building
+  - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Done
     - Demo: removing RSI makes the price chart fill the space again.
 
 ### M2 — Any market
@@ -63,6 +63,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 ## Backlog
 - Drawing tools (trend lines, horizontal levels)
 - Price alerts (needs a server to run while the app is closed)
+- Keep the demo harness (fake Twelve Data + headless Edge screenshots) in the repo so demos can run without a key
 - Multi-chart layouts
 - Choice of data provider
 - OHLC readout on hover
@@ -71,3 +72,8 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - 2026-11-29 (M1): The user asked for "AUXUSD"; interpreted as XAUUSD, the standard code for spot gold in US dollars. Data comes from Twelve Data with a key each user brings, so M1 needs no server.
 - 2026-11-29 (M1 / P01): Demos are verified against the production build with `fetch` faked in Twelve Data's format (headless Edge); the live-key step stays `not run` until the user adds a free key.
 - 2026-11-29 (M1 / P01): On Windows, npm/Vitest must run from an uppercase-drive path (`C:\`), otherwise Vitest loads twice and all suites fail.
+- 2026-11-29 (M1 retro): Milestone done — 11 phases, 85 tests, `npm audit` 0 vulnerabilities.
+  - Worked: running every demo against the real production build in headless Edge with a fake Twelve Data caught three bugs that unit tests passed (no hours on the intraday axis, indicator colour shifting after a removal, RSI axis padded to 120).
+  - Didn't: no live Twelve Data key was available, so "XAU/USD is served on the free plan" is still unverified; the user's first run with a real key is the open check.
+  - Didn't: `ShowChart` now takes 7 dependencies; M2's symbol switching will add more, so split it when that phase is planned.
+  - Change next: start M2 with a discovery using a real key (XAU/USD on the free plan, symbol search endpoint, credit cost per call).
