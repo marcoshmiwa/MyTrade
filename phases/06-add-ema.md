@@ -14,7 +14,7 @@
   - Files: src/indicators/calculateEma.ts (new), src/indicators/calculateEma.test.ts (new)
   - Do: `calculateEma(closes, period)` returns `null` for the first `period - 1` closes, the SMA of the first `period` closes at index `period - 1`, then `prev + α·(close − prev)` with `α = 2/(period+1)`.
   - Done when: `npm test` passes `calculateEma` (first 49 of EMA(50) null; values match a reference computed independently in Python to 1e-6; fewer closes than the period → all null).
-- [ ] **T06.2 Offer EMA in the toolbar** — Covers: F2-AC2
+- [x] **T06.2 Offer EMA in the toolbar** — Covers: F2-AC2
   - Files: src/indicators/IndicatorKind.ts, src/indicators/defaultPeriods.ts (new), src/main.ts, index.html
   - Do: `IndicatorKind` adds `"ema"`; `defaultPeriods` maps SMA → 20, EMA → 50. `index.html` adds the EMA option; `main.ts` registers `calculateEma` and sets the period field to the kind's default when the kind changes.
   - Done when: `npm test` passes; `npm run build` exits 0 (the `Record<IndicatorKind, …>` maps fail to compile if a kind is missing).

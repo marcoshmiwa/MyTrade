@@ -30,6 +30,7 @@ function setup() {
   const chart = new FakeChart();
   const draw = new DrawIndicators(chart as unknown as Pick<IChartApi, "addSeries" | "removeSeries">, {
     sma: lastTwoSum,
+    ema: lastTwoSum,
   });
   return { chart, draw };
 }

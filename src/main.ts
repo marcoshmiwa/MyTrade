@@ -7,7 +7,9 @@ import type { ChartState } from "./ChartState";
 import { createPriceChart } from "./chart/createPriceChart";
 import { DrawCandles } from "./chart/DrawCandles";
 import { DrawIndicators } from "./chart/DrawIndicators";
+import { calculateEma } from "./indicators/calculateEma";
 import { calculateSma } from "./indicators/calculateSma";
+import { defaultPeriods } from "./indicators/defaultPeriods";
 import type { IndicatorKind } from "./indicators/IndicatorKind";
 import { ReadApiKey } from "./settings/ReadApiKey";
 import { SaveApiKey } from "./settings/SaveApiKey";
@@ -41,7 +43,11 @@ keyForm.addEventListener("submit", (event) => {
 const indicatorForm = document.getElementById("indicator-form") as HTMLFormElement;
 const indicatorKind = document.getElementById("indicator-kind") as HTMLSelectElement;
 const indicatorPeriod = document.getElementById("indicator-period") as HTMLInputElement;
-const addIndicator = new AddIndicator(state, new DrawIndicators(priceChart.chart, { sma: calculateSma }));
+const addIndicator = new AddIndicator(state, new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma }));
+
+indicatorKind.addEventListener("change", () => {
+  indicatorPeriod.value = String(defaultPeriods[indicatorKind.value as IndicatorKind]);
+});
 
 indicatorForm.addEventListener("submit", (event) => {
   event.preventDefault();

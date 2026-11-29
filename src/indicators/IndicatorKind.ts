@@ -1,1 +1,1 @@
-export type IndicatorKind = "sma";
+export type IndicatorKind = "sma" | "ema";
