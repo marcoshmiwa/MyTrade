@@ -39,7 +39,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: adding EMA 50 draws a second line over the candles.
   - **P07** F2-B3 · Remove a moving average — Covers: F2-AC3 · Discovery: — · Status: Done
     - Demo: removing the SMA leaves only the EMA line.
-  - **P08** F2-B4 · Reject an invalid period — Covers: F2-AC4 · Discovery: — · Status: Building
+  - **P08** F2-B4 · Reject an invalid period — Covers: F2-AC4 · Discovery: — · Status: Done
     - Demo: entering period 0 shows a message and no line is added.
   - **P09** F2-B5 · Recalculate indicators on timeframe change — Covers: F2-AC5 · Discovery: — · Status: Defined
     - Demo: with SMA 20 on 1D, switching to 1h redraws the SMA on hourly candles.

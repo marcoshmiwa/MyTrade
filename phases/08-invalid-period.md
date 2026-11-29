@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F2-AC4
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key (500 daily candles loaded).
@@ -16,3 +16,6 @@
   - Done when: `npm test` passes `validatePeriod` (0, -1, 2.5, NaN, count + 1 rejected; 1 and count accepted; no candles) and `AddIndicator` (invalid → message shown, nothing added or drawn; valid → message cleared); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): periods 0, 600 and 2.5 each showed "Period must be a whole number from 1 to 500." with no line or list entry; then 20 added the SMA 20 line and hid the message. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
