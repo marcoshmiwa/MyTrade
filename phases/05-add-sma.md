@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F2-AC1
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; the toolbar shows an indicator picker (SMA), a period field (20) and an Add button.
@@ -23,3 +23,6 @@
   - Done when: `npm test` passes `AddIndicator` (indicator appended with a new id; draw called with current candles and all indicators) and `ShowChart` (loaded candles stored in state); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): toolbar shows Indicator [SMA] [20] [Add]; Add draws a blue line labelled "SMA 20" on the price scale, following the candles from the 20th candle. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
