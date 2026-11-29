@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F2-AC5
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; add SMA 20 on 1D.
@@ -15,3 +15,6 @@
   - Done when: `npm test` passes `ShowChart` (after a load, indicators drawn with the new candles and the state's indicators; on failure, not drawn); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): SMA 20 added on 1D, then switching to 1h (requests 1day → 1h) redrew SMA 20 on the hourly candles; the list still shows "SMA 20 ✕". Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
