@@ -26,4 +26,23 @@ describe("HttpGet", () => {
 
     expect(result).toEqual(body);
   });
+
+  it("turns a rejected fetch into a network error", async () => {
+    const failingFetch = (async () => {
+      throw new TypeError("Failed to fetch");
+    }) as typeof fetch;
+
+    await expect(new HttpGet(failingFetch).execute("https://example.test/a")).rejects.toMatchObject({
+      name: "CandleLoadError",
+      reason: "network",
+    });
+  });
+
+  it("turns an unreadable body into a network error", async () => {
+    const htmlFetch = (async () => new Response("<html>bad gateway</html>", { status: 502 })) as typeof fetch;
+
+    await expect(new HttpGet(htmlFetch).execute("https://example.test/a")).rejects.toMatchObject({
+      reason: "network",
+    });
+  });
 });

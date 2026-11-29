@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { CandleLoadError } from "./CandleLoadError";
 import { parseTimeSeries } from "./parseTimeSeries";
+
+function errorOf(code: number, message: string): CandleLoadError {
+  try {
+    parseTimeSeries({ status: "error", code, message });
+  } catch (error) {
+    return error as CandleLoadError;
+  }
+  throw new Error("expected parseTimeSeries to throw");
+}
 
 describe("parseTimeSeries", () => {
   it("turns string prices into numbers and keeps oldest-first order", () => {
@@ -17,9 +27,19 @@ describe("parseTimeSeries", () => {
     ]);
   });
 
-  it("throws the provider message for an error body", () => {
-    expect(() => parseTimeSeries({ status: "error", code: 400, message: "Invalid interval" })).toThrow(
-      "Invalid interval",
-    );
+  it("throws an invalid-key error for code 401", () => {
+    const error = errorOf(401, "**apikey** parameter is incorrect");
+    expect(error).toBeInstanceOf(CandleLoadError);
+    expect(error.reason).toBe("invalid-key");
+  });
+
+  it("throws a rate-limit error for code 429", () => {
+    expect(errorOf(429, "You have run out of API credits").reason).toBe("rate-limit");
+  });
+
+  it("throws a provider error with the provider message for other codes", () => {
+    const error = errorOf(400, "Invalid interval");
+    expect(error.reason).toBe("provider");
+    expect(error.message).toBe("Invalid interval");
   });
 });
