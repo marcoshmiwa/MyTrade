@@ -1,0 +1,71 @@
+# Roadmap
+
+## Vision
+MyTrade is a free, open-source charting app in the spirit of TradingView: anyone can open charts of gold, stocks, forex and crypto and analyze them with technical indicators. It runs in the browser first and later installs on desktop and mobile, using free data sources with no account and no paid server.
+
+## Out of Scope
+- Placing trades or connecting to brokers
+- Social features (publishing ideas, comments, followers)
+- Our own scripting language (Pine-like)
+- User accounts and cloud sync
+- Paid real-time data feeds
+
+## Features
+- **F1** User can view a candlestick chart of gold (XAU/USD) and switch timeframes
+- **F2** User can add and remove moving averages (SMA, EMA) on the chart
+- **F3** User can add and remove an RSI panel below the chart
+- **F4** User can search for and open any symbol (stocks, forex, crypto, commodities)
+- **F5** User can add MACD and Bollinger Bands
+- **F6** User can see the latest candle update live
+- **F7** User can keep a watchlist of symbols
+- **F8** User can install the app on desktop and mobile
+
+## Milestones
+### M1 — Analyze gold with basic indicators
+- **Status:** Active
+- **Features:** F1, F2, F3
+- **Phases:**
+  - **P01** F1-B3 · Gold 1D candlestick chart — Covers: F1-AC3 · Discovery: twelve-data · Status: Building
+    - Demo: with a key set in browser storage, `npm run dev` shows XAU/USD daily candles that zoom and pan.
+  - **P02** F1-B1, F1-B2 · Ask for and save the API key — Covers: F1-AC1, F1-AC2 · Discovery: — · Status: Defined
+    - Demo: in a fresh browser the key form appears; saving a key loads the chart.
+  - **P03** F1-B5, F1-B6 · Show data errors — Covers: F1-AC5, F1-AC6 · Discovery: — · Status: Defined
+    - Demo: a wrong key shows "invalid key" and the form; going offline and switching shows a network message.
+  - **P04** F1-B4 · Switch timeframe — Covers: F1-AC4 · Discovery: — · Status: Defined
+    - Demo: clicking 1h / 4h / 1D / 1W reloads the chart with that timeframe.
+  - **P05** F2-B1 · Add SMA — Covers: F2-AC1 · Discovery: — · Status: Defined
+    - Demo: adding SMA 20 draws a line over the candles.
+  - **P06** F2-B2 · Add EMA — Covers: F2-AC2 · Discovery: — · Status: Defined
+    - Demo: adding EMA 50 draws a second line over the candles.
+  - **P07** F2-B3 · Remove a moving average — Covers: F2-AC3 · Discovery: — · Status: Defined
+    - Demo: removing the SMA leaves only the EMA line.
+  - **P08** F2-B4 · Reject an invalid period — Covers: F2-AC4 · Discovery: — · Status: Defined
+    - Demo: entering period 0 shows a message and no line is added.
+  - **P09** F2-B5 · Recalculate indicators on timeframe change — Covers: F2-AC5 · Discovery: — · Status: Defined
+    - Demo: with SMA 20 on 1D, switching to 1h redraws the SMA on hourly candles.
+  - **P10** F3-B1 · Add RSI panel — Covers: F3-AC1 · Discovery: — · Status: Defined
+    - Demo: adding RSI 14 shows a 0–100 panel with 30/70 lines under the chart.
+  - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Defined
+    - Demo: removing RSI makes the price chart fill the space again.
+
+### M2 — Any market
+- **Status:** Planned
+- **Features:** F4, F5
+
+### M3 — Live and personal
+- **Status:** Planned
+- **Features:** F6, F7
+
+### M4 — Installable everywhere
+- **Status:** Planned
+- **Features:** F8
+
+## Backlog
+- Drawing tools (trend lines, horizontal levels)
+- Price alerts (needs a server to run while the app is closed)
+- Multi-chart layouts
+- Choice of data provider
+- OHLC readout on hover
+
+## Learnings
+- 2026-11-29 (M1): The user asked for "AUXUSD"; interpreted as XAUUSD, the standard code for spot gold in US dollars. Data comes from Twelve Data with a key each user brings, so M1 needs no server.

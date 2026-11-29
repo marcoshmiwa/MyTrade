@@ -1,0 +1,59 @@
+# Technical Spec
+
+## Policies
+- Project type: Open source (Apache-2.0) · CVE policy: zero unpatched critical/high
+
+## Stack
+- Runtime (tooling only): Node.js 26 LTS (26.13.1) — runs build and tests; the app itself has no server; CVE status: pending scan
+- Language: TypeScript 7.0.2 — type safety for price math; CVE status: pending scan
+- Build: Vite 8.4.0 — dev server and static build, output hostable as plain files; CVE status: pending scan
+- Chart: lightweight-charts 5.3.0 — TradingView's open-source financial chart (Apache-2.0); CVE status: pending scan
+- Tests: Vitest 5.1.2 — native to Vite, no extra config; CVE status: pending scan
+- UI: plain DOM, no framework
+- Rejected: React/Vue — M1 UI is one chart and one toolbar
+- Rejected: Electron/Tauri/React Native — M1 is web; mobile browsers work; installable apps are M4
+- Rejected: backend server — no M1 feature needs one; each user brings their own Twelve Data key
+- Rejected: `technicalindicators` npm — unmaintained; SMA/EMA/RSI are a few lines each
+- Rejected: Chart.js/ECharts — not built for financial charts
+
+## Conventions
+- SOLID: all five principles; dependencies injected through constructors as abstractions
+- One method per file: one class, one method, no private helpers (helpers are their own classes or functions)
+- Naming: actions with dependencies are classes with one `execute()` and an interface — `FetchCandles.ts` → `FetchCandles.execute()`, `IFetchCandles.ts`; pure functions take the file's name — `calculateSma.ts` → `export function calculateSma`
+- Exempt: data-only types (`Candle`, `Timeframe`); test files (`calculateSma.test.ts`, many tests)
+- Patterns: none
+- Rules:
+  - Code in `candles/`, `indicators/` and `settings/` never imports the DOM or lightweight-charts
+  - Candle time is UTC seconds (lightweight-charts `UTCTimestamp`)
+  - The API key lives only in browser storage, never in the repo
+  - `main.ts` is the only place that creates classes and wires them
+  - Pure functions are imported directly; anything doing I/O (fetch, storage, chart, DOM) is injected through an interface
+
+## Structure
+```
+index.html
+package.json
+src/
+  main.ts            composition root
+  candles/           Candle type, FetchCandles (Twelve Data)
+  indicators/        calculateSma.ts, calculateEma.ts, calculateRsi.ts
+  chart/             draws candles and indicators with lightweight-charts
+  settings/          API key storage
+discovery/
+phases/
+```
+Tests sit next to their source as `*.test.ts`.
+
+## Testing
+- Framework: Vitest · Fakes: HTTP (injected `IHttpGet` / `fetch`), browser storage (plain object with `getItem`/`setItem`) and lightweight-charts objects (plain objects with the methods used); visual result verified by phase demos
+- Run: `npm test`
+
+## Integrations
+### Twelve Data
+- Source: discovery/twelve-data.md
+- Base URL: `https://api.twelvedata.com` · Auth: `apikey` query parameter (user's own free key)
+- Endpoint: `GET /time_series?symbol=XAU/USD&interval=<1h|4h|1day|1week>&outputsize=500&order=asc&timezone=UTC&apikey=<key>`
+- CORS: `Access-Control-Allow-Origin: *` — callable directly from the browser
+- Success: `{"meta":{...},"values":[{"datetime","open","high","low","close"}],"status":"ok"}`; prices are strings; `datetime` is `YYYY-MM-DD` (1day/1week) or `YYYY-MM-DD HH:mm:ss` (intraday), in UTC when `timezone=UTC`
+- Errors: `{"code":<n>,"message":"...","status":"error"}` with the same HTTP status — 401 invalid key, 400 bad parameter, 429 credit limit
+- Limits (free plan): 8 credits/min, 800/day; 1 credit per `time_series` call
