@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F1-AC1, F1-AC2
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` and open the printed URL in a private window (no saved key).
@@ -20,3 +20,6 @@
   - Done when: `npm test` passes `SaveApiKey` (stores trimmed key under `mytrade.apiKey`) and `SubmitApiKey` (save happens before show); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): fresh profile shows the key form and makes 0 requests; submitting "  my-free-key  " stores "my-free-key", hides the form, makes 1 request with that key and draws the candles. Live-key run: `not run` (no key available to Claude).
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
