@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F3-AC1
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key.
@@ -24,3 +24,7 @@
   - Done when: `npm test` passes `DrawIndicators` (fixed-range series gets scale margins 0.05/0.05; price-pane series untouched); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): picking RSI set the period to 14; Add drew "RSI 14" in a panel under the price chart with dashed guides at 30 and 70 and the list shows "RSI 14 ✕". First run's axis ran to 120 (default scale margins) — fixed by T10.3, now 0–100. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Plan amendment in T10.1: the RSI formula moved to its own `rsiFromAverages.ts` (no private helpers).
