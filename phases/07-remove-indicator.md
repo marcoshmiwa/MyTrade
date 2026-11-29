@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F2-AC3
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key; add SMA 20 and EMA 50.
@@ -24,3 +24,6 @@
   - Done when: `npm test` passes `DrawIndicators` (an indicator keeps its colour after an earlier one is removed); `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-11-29 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): toolbar listed "SMA 20 ✕" and "EMA 50 ✕"; clicking ✕ on SMA 20 removed its line and list entry and left EMA 50 unchanged. First run recoloured EMA 50 (colour came from list position) — fixed by T07.3. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:** none.
