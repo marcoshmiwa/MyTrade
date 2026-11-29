@@ -6,10 +6,19 @@
     <title>MyTrade</title>
     <style>
       html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
-      #chart { height: 100vh; }
+      body { display: flex; flex-direction: column; }
+      form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
+      form[hidden] { display: none; }
+      #chart { flex: 1; min-height: 0; }
     </style>
   </head>
   <body>
+    <form id="key-form" hidden>
+      <label for="api-key">Twelve Data API key</label>
+      <input id="api-key" name="api-key" required autocomplete="off" size="36" />
+      <button type="submit">Save</button>
+      <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener">Get a free key</a>
+    </form>
     <div id="chart"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -27,7 +27,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **Phases:**
   - **P01** F1-B3 · Gold 1D candlestick chart — Covers: F1-AC3 · Discovery: twelve-data · Status: Done
     - Demo: with a key set in browser storage, `npm run dev` shows XAU/USD daily candles that zoom and pan.
-  - **P02** F1-B1, F1-B2 · Ask for and save the API key — Covers: F1-AC1, F1-AC2 · Discovery: — · Status: Defined
+  - **P02** F1-B1, F1-B2 · Ask for and save the API key — Covers: F1-AC1, F1-AC2 · Discovery: — · Status: Building
     - Demo: in a fresh browser the key form appears; saving a key loads the chart.
   - **P03** F1-B5, F1-B6 · Show data errors — Covers: F1-AC5, F1-AC6 · Discovery: — · Status: Defined
     - Demo: a wrong key shows "invalid key" and the form; going offline and switching shows a network message.
