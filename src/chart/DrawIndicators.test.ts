@@ -7,17 +7,26 @@ type FakeSeries = {
   pane: number | undefined;
   data: unknown[];
   priceLines: { price: number }[];
+  scaleOptions: unknown[];
 };
 
 class FakeChart {
   added: { definition: unknown; series: FakeSeries }[] = [];
   removed: FakeSeries[] = [];
   addSeries(definition: unknown, options: Record<string, unknown>, pane?: number) {
-    const series: FakeSeries & { setData(data: unknown[]): void; createPriceLine(line: { price: number }): void } = {
+    const series: FakeSeries & {
+      setData(data: unknown[]): void;
+      createPriceLine(line: { price: number }): void;
+      priceScale(): { applyOptions(options: unknown): void };
+    } = {
       options,
       pane,
       data: [],
       priceLines: [],
+      scaleOptions: [],
+      priceScale() {
+        return { applyOptions: (scaleOptions: unknown) => void this.scaleOptions.push(scaleOptions) };
+      },
       setData(data) {
         this.data = data;
       },
@@ -106,6 +115,14 @@ describe("DrawIndicators", () => {
     expect(rsi.priceLines.map((line) => line.price)).toEqual([30, 70]);
   });
 
+  it("trims the padding around a fixed-range panel", () => {
+    const { chart, draw } = setup();
+
+    draw.execute(candles, [{ id: 1, kind: "rsi", period: 14 }]);
+
+    expect(chart.added[0].series.scaleOptions).toEqual([{ scaleMargins: { top: 0.05, bottom: 0.05 } }]);
+  });
+
   it("keeps moving averages on the price pane without guide lines or a fixed scale", () => {
     const { chart, draw } = setup();
 
@@ -115,5 +132,6 @@ describe("DrawIndicators", () => {
     expect(sma.pane).toBe(0);
     expect(sma.options.autoscaleInfoProvider).toBeUndefined();
     expect(sma.priceLines).toEqual([]);
+    expect(sma.scaleOptions).toEqual([]);
   });
 });

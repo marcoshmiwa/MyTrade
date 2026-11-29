@@ -18,5 +18,9 @@
   - Files: src/indicators/IndicatorKind.ts, src/indicators/defaultPeriods.ts, src/indicators/indicatorLayouts.ts (new), src/chart/DrawIndicators.ts, src/chart/DrawIndicators.test.ts, src/main.ts, index.html
   - Do: `IndicatorKind` adds `"rsi"` (default period 14). `indicatorLayouts` is a data map per kind: pane (0 = price, 1 = below), optional fixed range and guide-line prices — SMA/EMA on pane 0; RSI on pane 1 with range 0–100 and guides 30/70. `DrawIndicators` adds each line to its kind's pane, fixes the scale when a range is set, and draws dashed guide lines. `index.html` adds the RSI option; `main.ts` registers `calculateRsi`.
   - Done when: `npm test` passes `DrawIndicators` (RSI on pane 1 with 0–100 autoscale and price lines at 30 and 70; SMA stays on pane 0 without guides); `npm run build` exits 0.
+- [x] **T10.3 Fix: show the fixed 0–100 range without extra padding** — Covers: F3-AC1
+  - Files: src/chart/DrawIndicators.ts, src/chart/DrawIndicators.test.ts
+  - Do: for layouts with a fixed range, set the series' price scale margins to 5 % top and bottom (default 20 %/10 % made the RSI axis run to 120).
+  - Done when: `npm test` passes `DrawIndicators` (fixed-range series gets scale margins 0.05/0.05; price-pane series untouched); `npm run build` exits 0.
 
 ## Review

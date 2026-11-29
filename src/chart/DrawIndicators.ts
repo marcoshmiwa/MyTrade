@@ -36,6 +36,9 @@ export class DrawIndicators implements IDrawIndicators {
         },
         pane,
       );
+      if (range) {
+        series.priceScale().applyOptions({ scaleMargins: { top: 0.05, bottom: 0.05 } });
+      }
       guides.forEach((price) =>
         series.createPriceLine({ price, color: "#9e9e9e", lineWidth: 1, lineStyle: LineStyle.Dashed }),
       );
