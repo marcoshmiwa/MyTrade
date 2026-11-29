@@ -7,6 +7,8 @@
     <style>
       html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
       body { display: flex; flex-direction: column; }
+      #toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+      #toolbar strong { margin-right: 8px; }
       form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
       form[hidden] { display: none; }
       #message { padding: 8px 12px; background: #fdecea; color: #8a1c13; border-bottom: 1px solid #f5c2bd; }
@@ -15,6 +17,16 @@
     </style>
   </head>
   <body>
+    <header id="toolbar">
+      <strong>XAU/USD</strong>
+      <label for="timeframe">Timeframe</label>
+      <select id="timeframe">
+        <option value="1h">1h</option>
+        <option value="4h">4h</option>
+        <option value="1day" selected>1D</option>
+        <option value="1week">1W</option>
+      </select>
+    </header>
     <form id="key-form" hidden>
       <label for="api-key">Twelve Data API key</label>
       <input id="api-key" name="api-key" required autocomplete="off" size="36" />

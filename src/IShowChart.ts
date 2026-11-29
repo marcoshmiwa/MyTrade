@@ -1,3 +1,5 @@
+import type { Timeframe } from "./candles/Timeframe";
+
 export interface IShowChart {
-  execute(): Promise<void>;
+  execute(timeframe: Timeframe): Promise<void>;
 }

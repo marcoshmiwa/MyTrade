@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Candle } from "./candles/Candle";
 import { CandleLoadError } from "./candles/CandleLoadError";
 import type { IFetchCandles } from "./candles/IFetchCandles";
+import type { Timeframe } from "./candles/Timeframe";
 import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IReadApiKey } from "./settings/IReadApiKey";
 import { ShowChart } from "./ShowChart";
@@ -19,9 +20,11 @@ class FakeReadApiKey implements IReadApiKey {
 
 class FakeFetchCandles implements IFetchCandles {
   keys: string[] = [];
+  timeframes: Timeframe[] = [];
   constructor(private readonly failure?: Error) {}
-  async execute(apiKey: string): Promise<Candle[]> {
+  async execute(apiKey: string, timeframe: Timeframe): Promise<Candle[]> {
     this.keys.push(apiKey);
+    this.timeframes.push(timeframe);
     if (this.failure) throw this.failure;
     return candles;
   }
@@ -69,7 +72,7 @@ describe("ShowChart", () => {
   it("hides the key form, fetches candles with the saved key, draws them and clears the message", async () => {
     const { showChart, fetchCandles, drawCandles, keyForm, message } = setup("abc");
 
-    await showChart.execute();
+    await showChart.execute("1day");
 
     expect(keyForm.visible).toEqual([false]);
     expect(fetchCandles.keys).toEqual(["abc"]);
@@ -77,10 +80,18 @@ describe("ShowChart", () => {
     expect(message.texts).toEqual([""]);
   });
 
+  it("fetches candles for the requested timeframe", async () => {
+    const { showChart, fetchCandles } = setup("abc");
+
+    await showChart.execute("4h");
+
+    expect(fetchCandles.timeframes).toEqual(["4h"]);
+  });
+
   it("shows the key form and does not fetch when no key is saved", async () => {
     const { showChart, fetchCandles, drawCandles, keyForm } = setup(null);
 
-    await showChart.execute();
+    await showChart.execute("1day");
 
     expect(keyForm.visible).toEqual([true]);
     expect(fetchCandles.keys).toEqual([]);
@@ -90,7 +101,7 @@ describe("ShowChart", () => {
   it("shows the invalid key message and the key form when the key is rejected", async () => {
     const { showChart, drawCandles, keyForm, message } = setup("bad", new CandleLoadError("invalid-key", "x"));
 
-    await showChart.execute();
+    await showChart.execute("1day");
 
     expect(message.texts).toEqual(["Invalid API key. Enter a valid Twelve Data key."]);
     expect(keyForm.visible).toEqual([false, true]);
@@ -102,7 +113,7 @@ describe("ShowChart", () => {
     async (reason) => {
       const { showChart, drawCandles, keyForm, message } = setup("abc", new CandleLoadError(reason, "x"));
 
-      await showChart.execute();
+      await showChart.execute("1day");
 
       expect(message.texts).toHaveLength(1);
       expect(message.texts[0]).not.toBe("");
