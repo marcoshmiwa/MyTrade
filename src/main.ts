@@ -25,13 +25,14 @@ const timeframeSelect = document.getElementById("timeframe") as HTMLSelectElemen
 const selectedTimeframe = () => timeframeSelect.value as Timeframe;
 const priceChart = createPriceChart(createChart, document.getElementById("chart")!);
 const state: ChartState = { candles: [], indicators: [], nextId: 1 };
+const showMessage = new ShowMessage(document.getElementById("message")!);
 
 const showChart = new ShowChart(
   new ReadApiKey(localStorage),
   new FetchCandles(new HttpGet(fetch.bind(globalThis))),
   new DrawCandles(priceChart.candleSeries),
   new ToggleKeyForm(keyForm),
-  new ShowMessage(document.getElementById("message")!),
+  showMessage,
   state,
 );
 
@@ -48,7 +49,7 @@ const indicatorPeriod = document.getElementById("indicator-period") as HTMLInput
 const indicatorList = document.getElementById("indicator-list")!;
 const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma });
 const renderIndicatorList = new RenderIndicatorList(indicatorList);
-const addIndicator = new AddIndicator(state, drawIndicators, renderIndicatorList);
+const addIndicator = new AddIndicator(state, drawIndicators, renderIndicatorList, showMessage);
 const removeIndicator = new RemoveIndicator(state, drawIndicators, renderIndicatorList);
 
 indicatorList.addEventListener("click", (event) => {
