@@ -46,7 +46,7 @@ Tests sit next to their source as `*.test.ts`.
 
 ## Testing
 - Framework: Vitest · Fakes: HTTP (injected `IHttpGet` / `fetch`), browser storage (plain object with `getItem`/`setItem`) and lightweight-charts objects (plain objects with the methods used); visual result verified by phase demos
-- Run: `npm test` (on Windows from `C:sourcesMyTrade`, uppercase drive letter)
+- Run: `npm test` (on Windows from `C:\sources\MyTrade`, uppercase drive letter)
 
 ## Integrations
 ### Twelve Data
