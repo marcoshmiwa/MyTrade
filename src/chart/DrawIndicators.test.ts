@@ -61,6 +61,17 @@ describe("DrawIndicators", () => {
     expect(chart.added[0].series.options.color).not.toBe(chart.added[1].series.options.color);
   });
 
+  it("keeps an indicator's colour when an earlier one is removed", () => {
+    const { chart, draw } = setup();
+    const ema = { id: 2, kind: "ema" as const, period: 50 };
+    draw.execute(candles, [{ id: 1, kind: "sma", period: 20 }, ema]);
+    const colourBefore = chart.added[1].series.options.color;
+
+    draw.execute(candles, [ema]);
+
+    expect(chart.added[2].series.options.color).toBe(colourBefore);
+  });
+
   it("removes the series it drew before on the next run", () => {
     const { chart, draw } = setup();
     draw.execute(candles, [{ id: 1, kind: "sma", period: 2 }]);

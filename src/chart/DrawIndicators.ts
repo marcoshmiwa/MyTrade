@@ -20,9 +20,9 @@ export class DrawIndicators implements IDrawIndicators {
   execute(candles: Candle[], indicators: Indicator[]): void {
     this.drawn.forEach((series) => this.chart.removeSeries(series));
     const closes = candles.map((candle) => candle.close);
-    this.drawn = indicators.map((indicator, index) => {
+    this.drawn = indicators.map((indicator) => {
       const series = this.chart.addSeries(LineSeries, {
-        color: PALETTE[index % PALETTE.length],
+        color: PALETTE[(indicator.id - 1) % PALETTE.length],
         lineWidth: 2,
         title: indicatorLabel(indicator),
         priceLineVisible: false,

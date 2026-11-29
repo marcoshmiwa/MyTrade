@@ -18,5 +18,9 @@
   - Files: src/IRemoveIndicator.ts (new), src/RemoveIndicator.ts (new), src/RemoveIndicator.test.ts (new), src/main.ts
   - Do: `RemoveIndicator` drops the indicator with the given id from the state, redraws the remaining indicators on the current candles and re-renders the list. `main.ts` listens for clicks on the list's ✕ buttons.
   - Done when: `npm test` passes `RemoveIndicator` (only that id removed; others kept unchanged; draw and list called with the remaining indicators); `npm run build` exits 0.
+- [x] **T07.3 Fix: keep each indicator's colour when another is removed** — Covers: F2-AC3
+  - Files: src/chart/DrawIndicators.ts, src/chart/DrawIndicators.test.ts
+  - Do: pick the palette colour from the indicator's id instead of its position in the list.
+  - Done when: `npm test` passes `DrawIndicators` (an indicator keeps its colour after an earlier one is removed); `npm run build` exits 0.
 
 ## Review
