@@ -25,7 +25,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **Status:** Active
 - **Features:** F1, F2, F3
 - **Phases:**
-  - **P01** F1-B3 · Gold 1D candlestick chart — Covers: F1-AC3 · Discovery: twelve-data · Status: Building
+  - **P01** F1-B3 · Gold 1D candlestick chart — Covers: F1-AC3 · Discovery: twelve-data · Status: Done
     - Demo: with a key set in browser storage, `npm run dev` shows XAU/USD daily candles that zoom and pan.
   - **P02** F1-B1, F1-B2 · Ask for and save the API key — Covers: F1-AC1, F1-AC2 · Discovery: — · Status: Defined
     - Demo: in a fresh browser the key form appears; saving a key loads the chart.
@@ -69,3 +69,5 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 
 ## Learnings
 - 2026-11-29 (M1): The user asked for "AUXUSD"; interpreted as XAUUSD, the standard code for spot gold in US dollars. Data comes from Twelve Data with a key each user brings, so M1 needs no server.
+- 2026-11-29 (M1 / P01): Demos are verified against the production build with `fetch` faked in Twelve Data's format (headless Edge); the live-key step stays `not run` until the user adds a free key.
+- 2026-11-29 (M1 / P01): On Windows, npm/Vitest must run from an uppercase-drive path (`C:\`), otherwise Vitest loads twice and all suites fail.

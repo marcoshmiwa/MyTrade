@@ -4,11 +4,11 @@
 - Project type: Open source (Apache-2.0) · CVE policy: zero unpatched critical/high
 
 ## Stack
-- Runtime (tooling only): Node.js 26 LTS (26.13.1) — runs build and tests; the app itself has no server; CVE status: pending scan
-- Language: TypeScript 7.0.2 — type safety for price math; CVE status: pending scan
-- Build: Vite 8.4.0 — dev server and static build, output hostable as plain files; CVE status: pending scan
-- Chart: lightweight-charts 5.3.0 — TradingView's open-source financial chart (Apache-2.0); CVE status: pending scan
-- Tests: Vitest 5.1.2 — native to Vite, no extra config; CVE status: pending scan
+- Runtime (tooling only): Node.js 26 LTS (26.13.1) — runs build and tests; the app itself has no server; CVE status: not scanned (runtime, not covered by npm audit)
+- Language: TypeScript 7.0.2 — type safety for price math; CVE status: npm audit 0 findings (2026-11-29)
+- Build: Vite 8.4.0 — dev server and static build, output hostable as plain files; CVE status: npm audit 0 findings (2026-11-29)
+- Chart: lightweight-charts 5.3.0 — TradingView's open-source financial chart (Apache-2.0); CVE status: npm audit 0 findings (2026-11-29)
+- Tests: Vitest 5.1.2 — native to Vite, no extra config; CVE status: npm audit 0 findings (2026-11-29)
 - UI: plain DOM, no framework
 - Rejected: React/Vue — M1 UI is one chart and one toolbar
 - Rejected: Electron/Tauri/React Native — M1 is web; mobile browsers work; installable apps are M4
@@ -46,7 +46,7 @@ Tests sit next to their source as `*.test.ts`.
 
 ## Testing
 - Framework: Vitest · Fakes: HTTP (injected `IHttpGet` / `fetch`), browser storage (plain object with `getItem`/`setItem`) and lightweight-charts objects (plain objects with the methods used); visual result verified by phase demos
-- Run: `npm test`
+- Run: `npm test` (on Windows from `C:sourcesMyTrade`, uppercase drive letter)
 
 ## Integrations
 ### Twelve Data

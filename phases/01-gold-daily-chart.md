@@ -2,7 +2,7 @@
 - **Milestone:** M1
 - **Covers:** F1-AC3
 - **Discovery:** discovery/twelve-data.md
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm install` then `npm run dev` and open the printed URL.
@@ -24,3 +24,11 @@
   - Done when: `npm test` passes `ReadApiKey`, `createPriceChart`, `DrawCandles`, `ShowChart` (key → fetch → draw; no key → no fetch); `npm run build` exits 0; `npm run dev` serves `/` with HTTP 200.
 
 ## Review
+- **Demo:** 2026-11-29
+  - Step 1 passed: `npm install` ok; `npm run dev` serves `/` and `/src/main.ts` with HTTP 200.
+  - Steps 2–3 with a real Twelve Data key: `not run` (no key available to Claude); run on first use.
+  - Same steps against the production build with `fetch` faked in the Twelve Data format (headless Edge): passed — 1 request with symbol=XAU/USD, interval=1day, outputsize=500, order=asc, timezone=UTC; 500 daily candles fill the page, oldest on the left.
+- **Vulnerability scan:** `npm audit`: 0 vulnerabilities (lightweight-charts 5.3.0, typescript 7.0.2, vite 8.4.0, vitest 5.1.2 + transitive). Node.js runtime: not scanned.
+- **Notes:**
+  - On Windows run npm from `C:\sources\MyTrade` (uppercase drive); from `c:\...` Vitest loads twice and every suite fails with "Cannot read properties of undefined (reading 'config')".
+  - Lightweight Charts shows its TradingView attribution logo by default; kept, as the library's license asks for attribution.
