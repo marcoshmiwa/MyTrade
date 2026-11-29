@@ -7,6 +7,7 @@ import { ReadApiKey } from "./settings/ReadApiKey";
 import { SaveApiKey } from "./settings/SaveApiKey";
 import { ShowChart } from "./ShowChart";
 import { SubmitApiKey } from "./SubmitApiKey";
+import { ShowMessage } from "./ui/ShowMessage";
 import { ToggleKeyForm } from "./ui/ToggleKeyForm";
 
 const keyForm = document.getElementById("key-form") as HTMLFormElement;
@@ -17,6 +18,7 @@ const showChart = new ShowChart(
   new FetchCandles(new HttpGet(fetch.bind(globalThis))),
   new DrawCandles(priceChart.candleSeries),
   new ToggleKeyForm(keyForm),
+  new ShowMessage(document.getElementById("message")!),
 );
 
 const submitApiKey = new SubmitApiKey(new SaveApiKey(localStorage), showChart);

@@ -9,6 +9,8 @@
       body { display: flex; flex-direction: column; }
       form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
       form[hidden] { display: none; }
+      #message { padding: 8px 12px; background: #fdecea; color: #8a1c13; border-bottom: 1px solid #f5c2bd; }
+      #message[hidden] { display: none; }
       #chart { flex: 1; min-height: 0; }
     </style>
   </head>
@@ -19,6 +21,7 @@
       <button type="submit">Save</button>
       <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener">Get a free key</a>
     </form>
+    <div id="message" role="alert" hidden></div>
     <div id="chart"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

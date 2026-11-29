@@ -1,7 +1,10 @@
+import { CandleLoadError } from "./candles/CandleLoadError";
 import type { IFetchCandles } from "./candles/IFetchCandles";
 import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IShowChart } from "./IShowChart";
 import type { IReadApiKey } from "./settings/IReadApiKey";
+import { describeLoadError } from "./ui/describeLoadError";
+import type { IShowMessage } from "./ui/IShowMessage";
 import type { IToggleKeyForm } from "./ui/IToggleKeyForm";
 
 export class ShowChart implements IShowChart {
@@ -10,6 +13,7 @@ export class ShowChart implements IShowChart {
     private readonly fetchCandles: IFetchCandles,
     private readonly drawCandles: IDrawCandles,
     private readonly toggleKeyForm: IToggleKeyForm,
+    private readonly showMessage: IShowMessage,
   ) {}
 
   async execute(): Promise<void> {
@@ -19,6 +23,14 @@ export class ShowChart implements IShowChart {
       return;
     }
     this.toggleKeyForm.execute(false);
-    this.drawCandles.execute(await this.fetchCandles.execute(apiKey));
+    try {
+      this.drawCandles.execute(await this.fetchCandles.execute(apiKey));
+      this.showMessage.execute("");
+    } catch (error) {
+      this.showMessage.execute(describeLoadError(error));
+      if (error instanceof CandleLoadError && error.reason === "invalid-key") {
+        this.toggleKeyForm.execute(true);
+      }
+    }
   }
 }

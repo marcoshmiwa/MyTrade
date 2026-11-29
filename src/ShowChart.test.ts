@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Candle } from "./candles/Candle";
+import { CandleLoadError } from "./candles/CandleLoadError";
 import type { IFetchCandles } from "./candles/IFetchCandles";
 import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IReadApiKey } from "./settings/IReadApiKey";
 import { ShowChart } from "./ShowChart";
+import type { IShowMessage } from "./ui/IShowMessage";
 import type { IToggleKeyForm } from "./ui/IToggleKeyForm";
 
 const candles: Candle[] = [{ time: 1795737600, open: 1, high: 2, low: 0.5, close: 1.5 }];
@@ -17,8 +19,10 @@ class FakeReadApiKey implements IReadApiKey {
 
 class FakeFetchCandles implements IFetchCandles {
   keys: string[] = [];
+  constructor(private readonly failure?: Error) {}
   async execute(apiKey: string): Promise<Candle[]> {
     this.keys.push(apiKey);
+    if (this.failure) throw this.failure;
     return candles;
   }
 }
@@ -37,28 +41,73 @@ class FakeToggleKeyForm implements IToggleKeyForm {
   }
 }
 
-describe("ShowChart", () => {
-  it("hides the key form, fetches candles with the saved key and draws them", async () => {
-    const fetchCandles = new FakeFetchCandles();
-    const drawCandles = new FakeDrawCandles();
-    const keyForm = new FakeToggleKeyForm();
+class FakeShowMessage implements IShowMessage {
+  texts: string[] = [];
+  execute(text: string): void {
+    this.texts.push(text);
+  }
+}
 
-    await new ShowChart(new FakeReadApiKey("abc"), fetchCandles, drawCandles, keyForm).execute();
+function setup(key: string | null, failure?: Error) {
+  const parts = {
+    fetchCandles: new FakeFetchCandles(failure),
+    drawCandles: new FakeDrawCandles(),
+    keyForm: new FakeToggleKeyForm(),
+    message: new FakeShowMessage(),
+  };
+  const showChart = new ShowChart(
+    new FakeReadApiKey(key),
+    parts.fetchCandles,
+    parts.drawCandles,
+    parts.keyForm,
+    parts.message,
+  );
+  return { ...parts, showChart };
+}
+
+describe("ShowChart", () => {
+  it("hides the key form, fetches candles with the saved key, draws them and clears the message", async () => {
+    const { showChart, fetchCandles, drawCandles, keyForm, message } = setup("abc");
+
+    await showChart.execute();
 
     expect(keyForm.visible).toEqual([false]);
     expect(fetchCandles.keys).toEqual(["abc"]);
     expect(drawCandles.drawn).toEqual([candles]);
+    expect(message.texts).toEqual([""]);
   });
 
   it("shows the key form and does not fetch when no key is saved", async () => {
-    const fetchCandles = new FakeFetchCandles();
-    const drawCandles = new FakeDrawCandles();
-    const keyForm = new FakeToggleKeyForm();
+    const { showChart, fetchCandles, drawCandles, keyForm } = setup(null);
 
-    await new ShowChart(new FakeReadApiKey(null), fetchCandles, drawCandles, keyForm).execute();
+    await showChart.execute();
 
     expect(keyForm.visible).toEqual([true]);
     expect(fetchCandles.keys).toEqual([]);
     expect(drawCandles.drawn).toEqual([]);
   });
+
+  it("shows the invalid key message and the key form when the key is rejected", async () => {
+    const { showChart, drawCandles, keyForm, message } = setup("bad", new CandleLoadError("invalid-key", "x"));
+
+    await showChart.execute();
+
+    expect(message.texts).toEqual(["Invalid API key. Enter a valid Twelve Data key."]);
+    expect(keyForm.visible).toEqual([false, true]);
+    expect(drawCandles.drawn).toEqual([]);
+  });
+
+  it.each(["network", "rate-limit"] as const)(
+    "shows a %s message and leaves the drawn candles alone",
+    async (reason) => {
+      const { showChart, drawCandles, keyForm, message } = setup("abc", new CandleLoadError(reason, "x"));
+
+      await showChart.execute();
+
+      expect(message.texts).toHaveLength(1);
+      expect(message.texts[0]).not.toBe("");
+      expect(keyForm.visible).toEqual([false]);
+      expect(drawCandles.drawn).toEqual([]);
+    },
+  );
 });
