@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Vision
-MyTrade is a free, open-source charting app in the spirit of TradingView: anyone can open charts of gold, stocks, forex and crypto and analyze them with technical indicators. It runs in the browser first and later installs on desktop and mobile, using free data sources with no account and no paid server.
+MyTrade is a free, open-source charting app in the spirit of TradingView: anyone can open charts of gold, stocks, forex and crypto and analyze them with technical indicators. It runs in the browser first and later installs on desktop and mobile, using free data sources with no account and no paid server. MyTrade draws its charts with its own chart engine, not a third-party charting library.
 
 ## Out of Scope
 - Placing trades or connecting to brokers
@@ -19,6 +19,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **F6** User can see the latest candle update live
 - **F7** User can keep a watchlist of symbols
 - **F8** User can install the app on desktop and mobile
+- **F9** User sees, zooms and pans charts drawn by MyTrade's own chart engine
 
 ## Milestones
 ### M1 — Analyze gold with basic indicators
@@ -48,15 +49,19 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - **P11** F3-B2 · Remove RSI panel — Covers: F3-AC2 · Discovery: — · Status: Done
     - Demo: removing RSI makes the price chart fill the space again.
 
-### M2 — Any market
+### M2 — Own chart engine: the same screen as M1, drawn by MyTrade's own code
+- **Status:** Planned
+- **Features:** F9
+
+### M3 — Any market
 - **Status:** Planned
 - **Features:** F4, F5
 
-### M3 — Live and personal
+### M4 — Live and personal
 - **Status:** Planned
 - **Features:** F6, F7
 
-### M4 — Installable everywhere
+### M5 — Installable everywhere
 - **Status:** Planned
 - **Features:** F8
 
@@ -66,7 +71,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - Keep the demo harness (fake Twelve Data + headless Edge screenshots) in the repo so demos can run without a key
 - Multi-chart layouts
 - Choice of data provider
-- OHLC readout on hover
+- Crosshair with OHLC readout on hover
 
 ## Learnings
 - 2026-11-29 (M1): The user asked for "AUXUSD"; interpreted as XAUUSD, the standard code for spot gold in US dollars. Data comes from Twelve Data with a key each user brings, so M1 needs no server.
@@ -77,3 +82,4 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - Didn't: no live Twelve Data key was available, so "XAU/USD is served on the free plan" is still unverified; the user's first run with a real key is the open check.
   - Didn't: `ShowChart` now takes 7 dependencies; M2's symbol switching will add more, so split it when that phase is planned.
   - Change next: start M2 with a discovery using a real key (XAU/USD on the free plan, symbol search endpoint, credit cost per call).
+- 2026-12-03 (re-plan): The user does not want TradingView's chart library (lightweight-charts) to draw the chart, so MyTrade gets its own chart engine. New feature F9 and milestone M2 (Own chart engine) were inserted before "Any market"; the later milestones moved down one (M3 Any market, M4 Live and personal, M5 Installable); the M1 retro's "start M2 with a discovery" now applies to M3. Crosshair joins the OHLC-on-hover backlog item. Open question: whether gold data moves from Twelve Data to Binance PAXGUSDT (keyless, tested 2026-11-30); Twelve Data's support pages put commodities in the paid Grow plan.

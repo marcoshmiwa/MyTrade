@@ -54,16 +54,19 @@ User adds and removes an RSI panel below the price chart.
 **External dependencies:** none
 
 ### F4 — Symbol search
-User searches for and opens any symbol (stocks, forex, crypto, commodities) · *detailed when M2 starts*
+User searches for and opens any symbol (stocks, forex, crypto, commodities) · *detailed when M3 starts*
 
 ### F5 — MACD and Bollinger Bands
-User adds MACD and Bollinger Bands · *detailed when M2 starts*
+User adds MACD and Bollinger Bands · *detailed when M3 starts*
 
 ### F6 — Live candle
-User sees the latest candle update live · *detailed when M3 starts*
+User sees the latest candle update live · *detailed when M4 starts*
 
 ### F7 — Watchlist
-User keeps a watchlist of symbols · *detailed when M3 starts*
+User keeps a watchlist of symbols · *detailed when M4 starts*
 
 ### F8 — Installable app
-User installs the app on desktop and mobile · *detailed when M4 starts*
+User installs the app on desktop and mobile · *detailed when M5 starts*
+
+### F9 — Own chart engine
+User sees, zooms and pans charts drawn by MyTrade's own chart engine · *detailed when M2 starts*
