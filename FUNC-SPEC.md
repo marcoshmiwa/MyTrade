@@ -69,4 +69,26 @@ User keeps a watchlist of symbols · *detailed when M4 starts*
 User installs the app on desktop and mobile · *detailed when M5 starts*
 
 ### F9 — Own chart engine
-User sees, zooms and pans charts drawn by MyTrade's own chart engine · *detailed when M2 starts*
+User sees, zooms and pans charts drawn by MyTrade's own chart engine (Canvas 2D), with no third-party charting library.
+
+**Behaviors**
+- **F9-B1** Chart opens → candles (green up, red down) on a price axis at the right that fits the visible candles, with the last price marked; the newest candles fill the view, latest at the right edge
+- **F9-B2** Time axis along the bottom with grid lines → labels show hours on 1h/4h and dates on 1D/1W
+- **F9-B3** User scrolls the mouse wheel → the chart zooms in or out, keeping the candle under the cursor in place
+- **F9-B4** User drags the chart → it pans through older and newer candles, stopping at the first and last candle
+- **F9-B5** Window is resized or the screen is high-resolution → the chart redraws to fill its area and stays sharp
+- **F9-B6** User adds SMA/EMA → a line in its colour over the candles, with its name and latest value on the price axis
+- **F9-B7** User adds RSI → a panel below the price (about a quarter of the height) with a fixed 0–100 scale and dashed lines at 30 and 70, zooming and panning with the candles; removing RSI gives the price the full height again
+- **F9-B8** App opens → MyTrade's engine is the only chart; the TradingView library and logo are gone and every M1 behavior still works
+
+**Acceptance criteria**
+- **F9-AC1** (B1) Given 500 daily candles, when the chart opens → the newest candle sits at the right edge, up candles are green and down candles red, the price labels cover the visible lows and highs, and the last close is marked on the axis
+- **F9-AC2** (B2) Given 1h candles, when drawn → time labels show hours (with the date where a new day starts); given 1D → dates and months; grid lines line up with the labels
+- **F9-AC3** (B3) Given the chart, when the wheel scrolls up over a candle → fewer candles are visible and that candle stays under the cursor; scrolling down → more candles, up to all of them
+- **F9-AC4** (B4) Given a zoomed-in chart, when dragged right → older candles come into view; panning stops at the first and the last candle
+- **F9-AC5** (B5) Given a pixel ratio of 2 → the canvas has twice as many pixels as its on-screen size; when the window is resized → the chart redraws at the new size
+- **F9-AC6** (B6) Given SMA 20 and EMA 50 added → both lines follow the candles through zoom and pan, each with its label and latest value on the price axis; removing one removes only its line
+- **F9-AC7** (B7) Given RSI 14 added → a panel with a 0–100 axis and dashed lines at 30 and 70, lined up with the candles through zoom and pan; when removed → the price chart fills the space
+- **F9-AC8** (B8) Given the app, when it opens → no TradingView logo, lightweight-charts is absent from `package.json` and the build, and the M1 demos P01–P11 pass on the new engine
+
+**External dependencies:** none (Canvas 2D is built into the browser)

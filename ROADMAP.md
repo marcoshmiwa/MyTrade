@@ -50,8 +50,25 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: removing RSI makes the price chart fill the space again.
 
 ### M2 — Own chart engine: the same screen as M1, drawn by MyTrade's own code
-- **Status:** Planned
+- **Status:** Active
 - **Features:** F9
+- **Phases:** built behind a temporary `?chart=own` address until P19 makes the new engine the only chart and removes the switch
+  - **P12** F9-B1 · Candles and price axis — Covers: F9-AC1 · Discovery: — · Status: Defined
+    - Demo: `/?chart=own` shows XAU/USD candles in green and red with a price axis and the last-price marker, and no TradingView logo.
+  - **P13** F9-B2 · Time axis and grid — Covers: F9-AC2 · Discovery: — · Status: Defined
+    - Demo: 1D shows dates along the bottom; switching to 1h shows hours, with grid lines under the labels.
+  - **P14** F9-B3 · Zoom — Covers: F9-AC3 · Discovery: — · Status: Defined
+    - Demo: scrolling the wheel over a candle zooms in and out around it.
+  - **P15** F9-B4 · Pan — Covers: F9-AC4 · Discovery: — · Status: Defined
+    - Demo: dragging moves through older candles and stops at the first one.
+  - **P16** F9-B5 · Resize and sharpness — Covers: F9-AC5 · Discovery: — · Status: Defined
+    - Demo: resizing the window redraws the chart to fit; text stays sharp on a high-resolution screen.
+  - **P17** F9-B6 · Moving-average lines — Covers: F9-AC6 · Discovery: — · Status: Defined
+    - Demo: SMA 20 and EMA 50 draw over the candles and stay aligned while zooming and panning.
+  - **P18** F9-B7 · RSI panel — Covers: F9-AC7 · Discovery: — · Status: Defined
+    - Demo: RSI 14 appears below with 0–100 and 30/70 lines, then disappears when removed.
+  - **P19** F9-B8 · Switch over and remove TradingView — Covers: F9-AC8 · Discovery: — · Status: Defined
+    - Demo: the normal address shows MyTrade's chart, the M1 demos pass, and lightweight-charts is gone.
 
 ### M3 — Any market
 - **Status:** Planned
