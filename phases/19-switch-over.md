@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC8
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/` (no `?chart=own`).
@@ -11,7 +11,7 @@
 4. `npm ls lightweight-charts` lists nothing and the built files contain no "lightweight-charts" or "tradingview".
 
 ## Tasks
-- [ ] **T19.1 Make the own engine the only chart** — Covers: F9-AC8
+- [x] **T19.1 Make the own engine the only chart** — Covers: F9-AC8
   - Files: src/main.ts
   - Do: remove the `?chart=own` switch and the lightweight-charts branch; `main.ts` always creates the canvas and wires `DrawChartCandles`, `DrawChartIndicators`, `ResizeChart`, `ZoomChart` and `PanChart` as today's own branch does.
   - Done when: `npm test` passes; `npm run build` exits 0; the demo screenshot of `/` shows the own chart with no TradingView logo.

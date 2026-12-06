@@ -1,16 +1,10 @@
-import { createChart } from "lightweight-charts";
 import { AddIndicator } from "./AddIndicator";
 import { FetchCandles } from "./candles/FetchCandles";
 import { HttpGet } from "./candles/HttpGet";
 import type { Timeframe } from "./candles/Timeframe";
 import type { ChartState } from "./ChartState";
-import { createPriceChart } from "./chart/createPriceChart";
-import { DrawCandles } from "./chart/DrawCandles";
 import { DrawChartCandles } from "./chart/DrawChartCandles";
 import { DrawChartIndicators } from "./chart/DrawChartIndicators";
-import { DrawIndicators } from "./chart/DrawIndicators";
-import type { IDrawCandles } from "./chart/IDrawCandles";
-import type { IDrawIndicators } from "./chart/IDrawIndicators";
 import type { ChartView } from "./chart/ChartView";
 import { PaintShapes } from "./chart/PaintShapes";
 import { PanChart } from "./chart/PanChart";
@@ -39,50 +33,41 @@ const chartContainer = document.getElementById("chart")!;
 const state: ChartState = { candles: [], indicators: [], nextId: 1 };
 const showMessage = new ShowMessage(document.getElementById("message")!);
 
-// Temporary during M2: `?chart=own` uses MyTrade's own chart engine; P19 makes it the only chart.
-let drawCandles: IDrawCandles;
-let drawIndicators: IDrawIndicators;
-if (new URLSearchParams(location.search).get("chart") === "own") {
-  const canvas = document.createElement("canvas");
-  chartContainer.append(canvas);
-  const context = canvas.getContext("2d")!;
-  const size = { width: 0, height: 0 };
-  const view: ChartView = { candles: [], lines: [], panel: null, viewport: { from: 0, to: 0, barSpacing: 8 } };
-  const renderChart = new RenderChart(size, new PaintShapes(context), view);
-  drawCandles = new DrawChartCandles(size, view, renderChart);
-  const resizeChart = new ResizeChart(canvas, context, size, view, renderChart);
-  new ResizeObserver(([entry]) =>
-    resizeChart.execute(entry.contentRect.width, entry.contentRect.height, devicePixelRatio),
-  ).observe(chartContainer);
-  const zoomChart = new ZoomChart(size, view, renderChart);
-  canvas.addEventListener(
-    "wheel",
-    (event) => {
-      event.preventDefault();
-      zoomChart.execute(event.offsetX, event.deltaY < 0);
-    },
-    { passive: false },
-  );
-  const panChart = new PanChart(size, view, renderChart);
-  let drag: { startX: number; startViewport: Viewport } | null = null;
-  canvas.addEventListener("pointerdown", (event) => {
+const canvas = document.createElement("canvas");
+chartContainer.append(canvas);
+const context = canvas.getContext("2d")!;
+const size = { width: 0, height: 0 };
+const view: ChartView = { candles: [], lines: [], panel: null, viewport: { from: 0, to: 0, barSpacing: 8 } };
+const renderChart = new RenderChart(size, new PaintShapes(context), view);
+const drawCandles = new DrawChartCandles(size, view, renderChart);
+const resizeChart = new ResizeChart(canvas, context, size, view, renderChart);
+new ResizeObserver(([entry]) =>
+  resizeChart.execute(entry.contentRect.width, entry.contentRect.height, devicePixelRatio),
+).observe(chartContainer);
+const zoomChart = new ZoomChart(size, view, renderChart);
+canvas.addEventListener(
+  "wheel",
+  (event) => {
     event.preventDefault();
-    drag = { startX: event.clientX, startViewport: view.viewport };
-  });
-  window.addEventListener("pointermove", (event) => {
-    if (drag) {
-      panChart.execute(drag.startViewport, event.clientX - drag.startX);
-    }
-  });
-  window.addEventListener("pointerup", () => {
-    drag = null;
-  });
-  drawIndicators = new DrawChartIndicators(view, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi }, renderChart);
-} else {
-  const priceChart = createPriceChart(createChart, chartContainer);
-  drawCandles = new DrawCandles(priceChart.candleSeries);
-  drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi });
-}
+    zoomChart.execute(event.offsetX, event.deltaY < 0);
+  },
+  { passive: false },
+);
+const panChart = new PanChart(size, view, renderChart);
+let drag: { startX: number; startViewport: Viewport } | null = null;
+canvas.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  drag = { startX: event.clientX, startViewport: view.viewport };
+});
+window.addEventListener("pointermove", (event) => {
+  if (drag) {
+    panChart.execute(drag.startViewport, event.clientX - drag.startX);
+  }
+});
+window.addEventListener("pointerup", () => {
+  drag = null;
+});
+const drawIndicators = new DrawChartIndicators(view, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi }, renderChart);
 
 const showChart = new ShowChart(
   new ReadApiKey(localStorage),
