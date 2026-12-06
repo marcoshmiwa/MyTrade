@@ -2,7 +2,7 @@
 - **Milestone:** M3
 - **Covers:** F10-AC1, F10-AC2, F10-AC3
 - **Discovery:** discovery/binance-klines.md
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` and open the app in a fresh browser (no saved key).
@@ -25,3 +25,9 @@
   - Done when: `grep -rn "apiKey\|twelvedata\|ToggleKeyForm" src` finds nothing; `npm test` passes; `npm run build` exits 0; a live headless run against the real Binance API shows real gold candles.
 
 ## Review
+- **Demo:** 2026-12-06 — **live**, against the real Binance API in headless Edge with a fresh profile and no key: the app opened straight onto real gold candles (1D, Jul–Dec 2026, last close 3761.88 USDT) with "Gold · PAXG/USDT (Binance)" in the toolbar, no key form and no message; switching to 1h loaded real hourly candles (last 3762.21). With `fetch` faked in Binance's format, an offline reload to 4h showed "Network error: could not reach Binance. Check your connection." and kept the previous candles. First live-data run of the app — the chart engine draws real prices correctly.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Plan amendment in T20.2: the Twelve Data parsing files were deleted in T20.2 instead of T20.3, because `parseTimeSeries` used the removed `invalid-key` reason and broke the build.
+  - `ShowChart` dropped from 7 dependencies to 5 (the M1 retro's concern).
+  - The "Â·" in the harness screenshots comes from the harness rewriting `index.html` with Windows PowerShell's default encoding; the dev server sends correct UTF-8 and the page declares it.

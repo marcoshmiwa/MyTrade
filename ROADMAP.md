@@ -72,10 +72,10 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: the normal address shows MyTrade's chart, the M1 demos pass, and lightweight-charts is gone.
 
 ### M3 — Gold without a key: the chart loads real gold prices on first open, no sign-up
-- **Status:** Active
+- **Status:** Done
 - **Features:** F10
 - **Phases:**
-  - **P20** F10-B1, F10-B2 · Load gold from Binance without a key — Covers: F10-AC1, F10-AC2, F10-AC3 · Discovery: binance-klines · Status: Building
+  - **P20** F10-B1, F10-B2 · Load gold from Binance without a key — Covers: F10-AC1, F10-AC2, F10-AC3 · Discovery: binance-klines · Status: Done
     - Demo: a fresh browser shows real gold candles straight away (no key form); 1h/4h/1W reload from Binance; an offline load shows the network message and keeps the chart.
 
 ### M4 — Any market
@@ -93,7 +93,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 ## Backlog
 - Drawing tools (trend lines, horizontal levels)
 - Price alerts (needs a server to run while the app is closed)
-- Keep the demo harness (fake Twelve Data + headless Edge screenshots) in the repo so demos can run without a key
+- Keep the demo harness (fake Binance data + headless Edge screenshots, plus a live mode) in the repo so demos can be rerun
 - Multi-chart layouts
 - Choice of data provider
 - Crosshair with OHLC readout on hover
@@ -117,3 +117,8 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - Didn't: still no live Twelve Data key run, and the data-source question (Twelve Data free plan may not include XAU/USD; Binance PAXGUSDT is keyless) is still open; the demo harness still lives only in a temporary folder.
   - Change next: settle the gold data source before M3 (Any market) — it decides which symbols M3 can search — and move the demo harness into the repo.
 - 2026-12-06 (re-plan): With their Twelve Data key the user saw an empty chart and no message; the free plan most likely does not include XAU/USD. The user chose Binance's keyless public data for gold (PAXG/USDT, a token backed by one troy ounce of gold per unit; tracks spot closely, trades 24/7). New feature F10 and milestone M3 (Gold without a key) were inserted before "Any market"; later milestones moved down one (M4 Any market, M5 Live and personal, M6 Installable). The API-key form (F1-B1, F1-B2, F1-B5) is retired by F10. Twelve Data may return in M4 for stocks.
+- 2026-12-06 (M3 retro): Milestone done — 1 phase (P20), 156 tests. The app now opens straight onto real gold prices from Binance with no key; the key form, settings and Twelve Data code are gone.
+  - Worked: the first live-data run (real Binance in headless Edge) drew real candles correctly on 1D and 1h, so the chart engine handles real data; Binance needed no account, so the check could run here instead of waiting for the user.
+  - Didn't: the cause of the user's empty chart with their Twelve Data key was not reproduced (no access to their key); if an empty chart ever shows again, capture the browser console and the response.
+  - Change next: M4 (Any market) needs a data source for stocks — Binance covers crypto only — so it starts with a discovery of keyless or free-key stock data.
+
