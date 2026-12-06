@@ -13,7 +13,7 @@ function setup(view: ChartView) {
 
 describe("PanChart", () => {
   it("shows older candles when dragged right, then renders", () => {
-    const view: ChartView = { candles, viewport: newest };
+    const view: ChartView = { candles, lines: [], viewport: newest };
     const { pan, renders } = setup(view);
 
     pan.execute(newest, 400);
@@ -23,7 +23,7 @@ describe("PanChart", () => {
   });
 
   it("does not move past the newest candle when dragged left", () => {
-    const view: ChartView = { candles, viewport: newest };
+    const view: ChartView = { candles, lines: [], viewport: newest };
     const { pan } = setup(view);
 
     pan.execute(newest, -400);
@@ -32,7 +32,7 @@ describe("PanChart", () => {
   });
 
   it("does nothing without candles", () => {
-    const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
+    const view: ChartView = { candles: [], lines: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
     const { pan, renders } = setup(view);
 
     pan.execute(view.viewport, 400);

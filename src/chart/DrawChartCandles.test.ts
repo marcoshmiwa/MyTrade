@@ -6,7 +6,7 @@ const candles = Array.from({ length: 500 }, (_, i) => ({ time: i, open: 10 + i, 
 
 describe("DrawChartCandles", () => {
   it("stores the candles, shows the newest that fit and renders once", () => {
-    const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 20 } };
+    const view: ChartView = { candles: [], lines: [], viewport: { from: 0, to: 0, barSpacing: 20 } };
     let renders = 0;
 
     new DrawChartCandles({ width: 870 }, view, { execute: () => void renders++ }).execute(candles);

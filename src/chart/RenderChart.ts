@@ -12,6 +12,6 @@ export class RenderChart implements IRenderChart {
 
   execute(): void {
     const { width, height } = this.canvas;
-    this.paintShapes.execute(chartShapes(this.view.candles, this.view.viewport, { width, height }), width, height);
+    this.paintShapes.execute(chartShapes(this.view.candles, this.view.lines, this.view.viewport, { width, height }), width, height);
   }
 }
