@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC1
 - **Discovery:** —
-- **Status:** Review
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -38,3 +38,8 @@
   - Done when: `npm test -- DrawChartCandles` passes (paints the shapes for the newest candles at the canvas size); `npm test` passes; `npm run build` exits 0; the demo screenshot of `?chart=own` shows candles, axis and last-price label with no TradingView logo.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with `fetch` faked in Twelve Data's format (headless Edge): `?chart=own` shows daily candles in green and red drawn by MyTrade's own code, newest at the right edge, a price axis 2640–2880 covering the visible lows and highs, the last close 2856.04 as a red label with a dashed line, and no TradingView logo; `/` without the switch still shows the lightweight-charts chart. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Plan amendment in T12.3: colours live in their own data file `src/chart/chartColors.ts` so candles and the last-price label share them.
+  - The canvas is sized once at start-up; in headless Edge it came out shorter than the chart area (the window is resized after load). P16 (resize) redraws on size changes.

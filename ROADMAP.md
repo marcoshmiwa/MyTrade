@@ -53,7 +53,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **Status:** Active
 - **Features:** F9
 - **Phases:** built behind a temporary `?chart=own` address until P19 makes the new engine the only chart and removes the switch
-  - **P12** F9-B1 · Candles and price axis — Covers: F9-AC1 · Discovery: — · Status: Review
+  - **P12** F9-B1 · Candles and price axis — Covers: F9-AC1 · Discovery: — · Status: Done
     - Demo: `/?chart=own` shows XAU/USD candles in green and red with a price axis and the last-price marker, and no TradingView logo.
   - **P13** F9-B2 · Time axis and grid — Covers: F9-AC2 · Discovery: — · Status: Defined
     - Demo: 1D shows dates along the bottom; switching to 1h shows hours, with grid lines under the labels.
@@ -100,3 +100,4 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - Didn't: `ShowChart` now takes 7 dependencies; M2's symbol switching will add more, so split it when that phase is planned.
   - Change next: start M2 with a discovery using a real key (XAU/USD on the free plan, symbol search endpoint, credit cost per call).
 - 2026-12-03 (re-plan): The user does not want TradingView's chart library (lightweight-charts) to draw the chart, so MyTrade gets its own chart engine. New feature F9 and milestone M2 (Own chart engine) were inserted before "Any market"; the later milestones moved down one (M3 Any market, M4 Live and personal, M5 Installable); the M1 retro's "start M2 with a discovery" now applies to M3. Crosshair joins the OHLC-on-hover backlog item. Open question: whether gold data moves from Twelve Data to Binance PAXGUSDT (keyless, tested 2026-11-30); Twelve Data's support pages put commodities in the paid Grow plan.
+- 2026-12-06 (M2 / P12): The own chart engine draws as a list of plain shapes painted by one canvas class; candles, price axis and last price passed the headless demo on the first try, so the approach holds for the remaining M2 phases.
