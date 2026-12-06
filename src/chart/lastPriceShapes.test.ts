@@ -15,4 +15,12 @@ describe("lastPriceShapes", () => {
     expect(box).toEqual({ kind: "rect", x: 800, y: 66, width: 70, height: 18, fill: "#ef5350" });
     expect(text).toEqual({ kind: "text", x: 806, y: 75, text: "25.00", color: "#ffffff", align: "left" });
   });
+
+  it("draws nothing when the last close is above the visible prices", () => {
+    expect(lastPriceShapes({ time: 1, open: 150, high: 160, low: 140, close: 150 }, range, plot)).toEqual([]);
+  });
+
+  it("draws nothing when the last close is below the visible prices", () => {
+    expect(lastPriceShapes({ time: 1, open: -5, high: 0, low: -9, close: -5 }, range, plot)).toEqual([]);
+  });
 });

@@ -8,6 +8,9 @@ import type { Shape } from "./Shape";
 
 export function lastPriceShapes(last: Candle, range: PriceRange, plot: PlotArea): Shape[] {
   const y = priceToY(last.close, range, plot);
+  if (y < plot.top || y > plot.top + plot.height) {
+    return [];
+  }
   const right = plot.left + plot.width;
   const color = last.close >= last.open ? chartColors.up : chartColors.down;
   return [
