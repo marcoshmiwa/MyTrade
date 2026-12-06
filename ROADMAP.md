@@ -57,7 +57,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: `/?chart=own` shows XAU/USD candles in green and red with a price axis and the last-price marker, and no TradingView logo.
   - **P13** F9-B2 · Time axis and grid — Covers: F9-AC2 · Discovery: — · Status: Done
     - Demo: 1D shows dates along the bottom; switching to 1h shows hours, with grid lines under the labels.
-  - **P14** F9-B3 · Zoom — Covers: F9-AC3 · Discovery: — · Status: Defined
+  - **P14** F9-B3 · Zoom — Covers: F9-AC3 · Discovery: — · Status: Planned
     - Demo: scrolling the wheel over a candle zooms in and out around it.
   - **P15** F9-B4 · Pan — Covers: F9-AC4 · Discovery: — · Status: Defined
     - Demo: dragging moves through older candles and stops at the first one.
