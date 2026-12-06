@@ -10,10 +10,10 @@ describe("RenderChart", () => {
     const painted: Parameters<IPaintShapes["execute"]>[] = [];
     const canvas = { width: 870, height: 400 };
     const line = { label: "SMA 2", color: "#2962FF", values: candles.map((c) => c.close) };
-    const view = { candles, lines: [line], viewport: { from: 10, to: 50, barSpacing: 12 } };
+    const view = { candles, lines: [line], panel: null, viewport: { from: 10, to: 50, barSpacing: 12 } };
 
     new RenderChart(canvas, { execute: (...args) => void painted.push(args) }, view).execute();
 
-    expect(painted).toEqual([[chartShapes(candles, [line], view.viewport, canvas), 870, 400]]);
+    expect(painted).toEqual([[chartShapes(candles, [line], null, view.viewport, canvas), 870, 400]]);
   });
 });

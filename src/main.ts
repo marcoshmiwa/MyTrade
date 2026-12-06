@@ -47,7 +47,7 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
   chartContainer.append(canvas);
   const context = canvas.getContext("2d")!;
   const size = { width: 0, height: 0 };
-  const view: ChartView = { candles: [], lines: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
+  const view: ChartView = { candles: [], lines: [], panel: null, viewport: { from: 0, to: 0, barSpacing: 8 } };
   const renderChart = new RenderChart(size, new PaintShapes(context), view);
   drawCandles = new DrawChartCandles(size, view, renderChart);
   const resizeChart = new ResizeChart(canvas, context, size, view, renderChart);

@@ -13,7 +13,7 @@ function setup(view: ChartView) {
 
 describe("ZoomChart", () => {
   it("narrows the viewport when zooming in, then renders", () => {
-    const view: ChartView = { candles, lines: [], viewport: { from: 400, to: 500, barSpacing: 8 } };
+    const view: ChartView = { candles, lines: [], panel: null, viewport: { from: 400, to: 500, barSpacing: 8 } };
     const { zoom, renders } = setup(view);
 
     zoom.execute(400, true);
@@ -23,7 +23,7 @@ describe("ZoomChart", () => {
   });
 
   it("widens the viewport when zooming out", () => {
-    const view: ChartView = { candles, lines: [], viewport: { from: 400, to: 500, barSpacing: 8 } };
+    const view: ChartView = { candles, lines: [], panel: null, viewport: { from: 400, to: 500, barSpacing: 8 } };
     const { zoom } = setup(view);
 
     zoom.execute(400, false);
@@ -32,7 +32,7 @@ describe("ZoomChart", () => {
   });
 
   it("does nothing without candles", () => {
-    const view: ChartView = { candles: [], lines: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
+    const view: ChartView = { candles: [], lines: [], panel: null, viewport: { from: 0, to: 0, barSpacing: 8 } };
     const { zoom, renders } = setup(view);
 
     zoom.execute(400, true);

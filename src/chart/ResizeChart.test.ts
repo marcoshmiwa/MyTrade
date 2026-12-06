@@ -9,7 +9,7 @@ function setup() {
   const transforms: number[][] = [];
   const context = { setTransform: (...args: number[]) => void transforms.push(args) } as unknown as Pick<CanvasRenderingContext2D, "setTransform">;
   const size = { width: 0, height: 0 };
-  const view: ChartView = { candles, lines: [], viewport: { from: 400, to: 500, barSpacing: 8 } };
+  const view: ChartView = { candles, lines: [], panel: null, viewport: { from: 400, to: 500, barSpacing: 8 } };
   let renders = 0;
   const resize = new ResizeChart(canvas, context, size, view, { execute: () => void renders++ });
   return { canvas, transforms, size, view, resize, renders: () => renders };
