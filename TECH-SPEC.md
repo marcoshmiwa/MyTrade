@@ -12,7 +12,7 @@
 - UI: plain DOM, no framework
 - Rejected: React/Vue — M1 UI is one chart and one toolbar
 - Rejected: Electron/Tauri/React Native — M1 is web; mobile browsers work; installable apps are M5
-- Rejected: backend server — no M1 feature needs one; each user brings their own Twelve Data key
+- Rejected: backend server — no feature needs one; market data comes straight from Binance's keyless public API
 - Rejected: `technicalindicators` npm — unmaintained; SMA/EMA/RSI are a few lines each
 - Rejected: Chart.js/ECharts — not built for financial charts
 - Rejected: lightweight-charts — the user does not want TradingView's implementation to draw the chart
@@ -27,9 +27,9 @@
 - Exempt: data-only types (`Candle`, `Timeframe`); test files (`calculateSma.test.ts`, many tests)
 - Patterns: the chart is a list of plain shapes (rect, line, text) built by pure functions and painted by one canvas class (`PaintShapes`) — keeps all chart logic testable without a canvas
 - Rules:
-  - Code in `candles/`, `indicators/`, `settings/` and the chart maths (visible range, scales, ticks, pane layout) never touches the DOM or the canvas; only the chart's draw classes do, through an injected drawing context
+  - Code in `candles/`, `indicators/` and the chart maths (visible range, scales, ticks, pane layout) never touches the DOM or the canvas; only the chart's draw classes do, through an injected drawing context
   - Candle time is UTC seconds; candles sit at evenly spaced x positions by index, so nights and weekends leave no gaps
-  - The API key lives only in browser storage, never in the repo
+  - No API keys or secrets: the app only calls keyless public endpoints
   - `main.ts` is the only place that creates classes and wires them
   - Pure functions are imported directly; anything doing I/O (fetch, storage, chart, DOM) is injected through an interface
 
@@ -39,25 +39,25 @@ index.html
 package.json
 src/
   main.ts            composition root
-  candles/           Candle type, FetchCandles (Twelve Data)
+  candles/           Candle type, FetchCandles (Binance klines)
   indicators/        calculateSma.ts, calculateEma.ts, calculateRsi.ts
   chart/             own chart engine: pure maths (range, scales, ticks, panes) and Canvas 2D draw classes
-  settings/          API key storage
 discovery/
 phases/
 ```
 Tests sit next to their source as `*.test.ts`.
 
 ## Testing
-- Framework: Vitest · Fakes: HTTP (injected `IHttpGet` / `fetch`), browser storage (plain object with `getItem`/`setItem`) and the canvas drawing context (plain object recording the calls made); chart maths tested as pure functions; visual result verified by phase demos (headless browser screenshots)
+- Framework: Vitest · Fakes: HTTP (injected `IHttpGet` / `fetch`) and the canvas drawing context (plain object recording the calls made); chart maths tested as pure functions; visual result verified by phase demos (headless browser screenshots)
 - Run: `npm test` (on Windows from `C:\sources\MyTrade`, uppercase drive letter)
 
 ## Integrations
-### Twelve Data
-- Source: discovery/twelve-data.md
-- Base URL: `https://api.twelvedata.com` · Auth: `apikey` query parameter (user's own free key)
-- Endpoint: `GET /time_series?symbol=XAU/USD&interval=<1h|4h|1day|1week>&outputsize=500&order=asc&timezone=UTC&apikey=<key>`
+### Binance (gold candles)
+- Source: discovery/binance-klines.md
+- Endpoint: `GET https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=<1h|4h|1d|1w>&limit=500` — no key, no headers
 - CORS: `Access-Control-Allow-Origin: *` — callable directly from the browser
-- Success: `{"meta":{...},"values":[{"datetime","open","high","low","close"}],"status":"ok"}`; prices are strings; `datetime` is `YYYY-MM-DD` (1day/1week) or `YYYY-MM-DD HH:mm:ss` (intraday), in UTC when `timezone=UTC`
-- Errors: `{"code":<n>,"message":"...","status":"error"}` with the same HTTP status — 401 invalid key, 400 bad parameter, 429 credit limit
-- Limits (free plan): 8 credits/min, 800/day; 1 credit per `time_series` call
+- Success: array of rows `[openTime ms, open, high, low, close, volume, closeTime ms, …]`, oldest first, prices as strings; candle time = `openTime / 1000`
+- Errors: `{"code": <negative n>, "msg": "..."}` — `-1003` rate limit (HTTP 429), others (e.g. `-1121` invalid symbol, HTTP 400) shown with `msg`
+- Limits: 6000 request weight per minute per IP; one klines call costs 2–6
+- Timeframes: `1h → 1h`, `4h → 4h`, `1day → 1d`, `1week → 1w`
+- Twelve Data (M1, discovery/twelve-data.md) is no longer used; it may return in M4 for stocks

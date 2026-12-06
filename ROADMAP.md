@@ -20,6 +20,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **F7** User can keep a watchlist of symbols
 - **F8** User can install the app on desktop and mobile
 - **F9** User sees, zooms and pans charts drawn by MyTrade's own chart engine
+- **F10** User sees gold candles without needing an API key or an account
 
 ## Milestones
 ### M1 — Analyze gold with basic indicators
@@ -70,15 +71,22 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - **P19** F9-B8 · Switch over and remove TradingView — Covers: F9-AC8 · Discovery: — · Status: Done
     - Demo: the normal address shows MyTrade's chart, the M1 demos pass, and lightweight-charts is gone.
 
-### M3 — Any market
+### M3 — Gold without a key: the chart loads real gold prices on first open, no sign-up
+- **Status:** Active
+- **Features:** F10
+- **Phases:**
+  - **P20** F10-B1, F10-B2 · Load gold from Binance without a key — Covers: F10-AC1, F10-AC2, F10-AC3 · Discovery: binance-klines · Status: Planned
+    - Demo: a fresh browser shows real gold candles straight away (no key form); 1h/4h/1W reload from Binance; an offline load shows the network message and keeps the chart.
+
+### M4 — Any market
 - **Status:** Planned
 - **Features:** F4, F5
 
-### M4 — Live and personal
+### M5 — Live and personal
 - **Status:** Planned
 - **Features:** F6, F7
 
-### M5 — Installable everywhere
+### M6 — Installable everywhere
 - **Status:** Planned
 - **Features:** F8
 
@@ -89,7 +97,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - Multi-chart layouts
 - Choice of data provider
 - Crosshair with OHLC readout on hover
-- Touch zoom and pan (pinch, one-finger drag) for phones and tablets — natural fit for M5 (installable)
+- Touch zoom and pan (pinch, one-finger drag) for phones and tablets — natural fit for M6 (installable)
 - Redraw when the screen's pixel ratio changes without a resize (window moved to another monitor)
 
 ## Learnings
@@ -108,4 +116,4 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - Worked: headless-browser demos caught what unit tests could not again — the last-price mark leaving the plot when zoomed (T14.4) and the canvas not filling its area before P16.
   - Didn't: still no live Twelve Data key run, and the data-source question (Twelve Data free plan may not include XAU/USD; Binance PAXGUSDT is keyless) is still open; the demo harness still lives only in a temporary folder.
   - Change next: settle the gold data source before M3 (Any market) — it decides which symbols M3 can search — and move the demo harness into the repo.
-
+- 2026-12-06 (re-plan): With their Twelve Data key the user saw an empty chart and no message; the free plan most likely does not include XAU/USD. The user chose Binance's keyless public data for gold (PAXG/USDT, a token backed by one troy ounce of gold per unit; tracks spot closely, trades 24/7). New feature F10 and milestone M3 (Gold without a key) were inserted before "Any market"; later milestones moved down one (M4 Any market, M5 Live and personal, M6 Installable). The API-key form (F1-B1, F1-B2, F1-B5) is retired by F10. Twelve Data may return in M4 for stocks.

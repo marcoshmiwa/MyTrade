@@ -1,25 +1,25 @@
 # Functional Spec
 
 ### F1 — Gold chart
-User sees a candlestick chart of XAU/USD and can switch timeframes.
+User sees a candlestick chart of gold and can switch timeframes. Data comes from Binance with no key (see F10).
 
 **Behaviors**
-- **F1-B1** User opens the app without a saved API key → app shows a form asking for a Twelve Data key, with a link to get a free one
-- **F1-B2** User saves a key → key is stored in this browser only and the chart loads
-- **F1-B3** User opens the app with a saved key → candlestick chart of XAU/USD, 1D, the most recent 500 candles, zoomable and pannable
+- **F1-B1** *Retired by F10 (no key needed):* user opens the app without a saved API key → key form
+- **F1-B2** *Retired by F10:* user saves a key → stored in this browser and the chart loads
+- **F1-B3** User opens the app → candlestick chart of gold, 1D, the most recent 500 candles, zoomable and pannable
 - **F1-B4** User picks a timeframe (1h, 4h, 1D, 1W) → chart reloads with candles for that timeframe
-- **F1-B5** Provider rejects the key → "invalid key" message and the key form is shown again
+- **F1-B5** *Retired by F10:* provider rejects the key → "invalid key" message and the key form
 - **F1-B6** Rate limit is hit or the network fails → message naming the cause; the current chart stays
 
 **Acceptance criteria**
-- **F1-AC1** (B1) Given no saved key, when the app opens → the key form is shown and no chart is drawn
-- **F1-AC2** (B2) Given the key form, when a key is saved → it is in browser storage and a data request is made with it
-- **F1-AC3** (B3) Given a valid key, when the app opens → XAU/USD 1D candles are drawn oldest first, the last candle matching the provider's latest bar
+- **F1-AC1** (B1) *Retired by F10*
+- **F1-AC2** (B2) *Retired by F10*
+- **F1-AC3** (B3) When the app opens → gold 1D candles are drawn oldest first, the last candle matching the provider's latest bar
 - **F1-AC4** (B4) Given the 1D chart, when 4h is chosen → a 4h request is made and its candles replace the old ones
-- **F1-AC5** (B5) Given an invalid key, when data is requested → the "invalid key" message and the key form are shown
+- **F1-AC5** (B5) *Retired by F10*
 - **F1-AC6** (B6) Given a 429 or a network error → the message names the cause and the previous candles stay on screen
 
-**External dependencies:** Twelve Data `time_series` (see TECH-SPEC Integrations, discovery/twelve-data.md); tests fake the HTTP client
+**External dependencies:** Binance public klines (see F10, TECH-SPEC Integrations, discovery/binance-klines.md); tests fake the HTTP client
 
 ### F2 — Moving averages
 User adds and removes SMA and EMA lines on the price chart.
@@ -54,19 +54,19 @@ User adds and removes an RSI panel below the price chart.
 **External dependencies:** none
 
 ### F4 — Symbol search
-User searches for and opens any symbol (stocks, forex, crypto, commodities) · *detailed when M3 starts*
+User searches for and opens any symbol (stocks, forex, crypto, commodities) · *detailed when M4 starts*
 
 ### F5 — MACD and Bollinger Bands
-User adds MACD and Bollinger Bands · *detailed when M3 starts*
+User adds MACD and Bollinger Bands · *detailed when M4 starts*
 
 ### F6 — Live candle
-User sees the latest candle update live · *detailed when M4 starts*
+User sees the latest candle update live · *detailed when M5 starts*
 
 ### F7 — Watchlist
-User keeps a watchlist of symbols · *detailed when M4 starts*
+User keeps a watchlist of symbols · *detailed when M5 starts*
 
 ### F8 — Installable app
-User installs the app on desktop and mobile · *detailed when M5 starts*
+User installs the app on desktop and mobile · *detailed when M6 starts*
 
 ### F9 — Own chart engine
 User sees, zooms and pans charts drawn by MyTrade's own chart engine (Canvas 2D), with no third-party charting library.
@@ -92,3 +92,18 @@ User sees, zooms and pans charts drawn by MyTrade's own chart engine (Canvas 2D)
 - **F9-AC8** (B8) Given the app, when it opens → no TradingView logo, lightweight-charts is absent from `package.json` and the build, and the M1 demos P01–P11 pass on the new engine
 
 **External dependencies:** none (Canvas 2D is built into the browser)
+
+### F10 — Gold without a key
+User sees real gold candles on first open, with no API key, account or sign-up. Gold is Binance's PAXG/USDT (a token backed by one troy ounce of gold per unit; it tracks spot gold closely and trades 24/7).
+
+**Behaviors**
+- **F10-B1** User opens the app → gold candles load from Binance with no key; there is no key form, and the toolbar names the source
+- **F10-B2** Binance rejects or rate-limits the request, or the network fails → a message naming the cause; the current chart stays
+
+**Acceptance criteria**
+- **F10-AC1** (B1) Given a fresh browser, when the app opens → one request to Binance klines for PAXGUSDT, interval 1d, limit 500, with no key; no key form; 1D candles drawn oldest first with the last candle matching Binance's latest
+- **F10-AC2** (B1) Given the chart, when 1h, 4h or 1W is chosen → a request with interval 1h, 4h or 1w is made and its candles replace the old ones
+- **F10-AC3** (B2) Given a Binance error `{code, msg}` → "Binance error: <msg>" (code −1003 → the rate-limit message); given a network failure → the network message; in both cases the previous candles stay
+
+**External dependencies:** Binance public klines (discovery/binance-klines.md); tests fake the HTTP client
+
