@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC5
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -21,3 +21,7 @@
   - Done when: `npm test` passes; `npm run build` exits 0; demo screenshots show the chart filling the area, redrawn after `#chart` is narrowed to 700 px, and at device scale 2 a canvas with twice the CSS pixels.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`): the canvas now fills the chart area (1256×670, the gap left by P12's one-time sizing is gone); narrowing `#chart` to 700×400 redrew the chart at that size with the price axis at the new edge and the newest candle beside it; with `--force-device-scale-factor=2` the canvas has 2512×1339 pixels for 1256×669.5 CSS px and text and candles are sharp. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - A change of pixel ratio without a size change (dragging the window to another monitor) does not redraw; backlog it only if it shows up in use.
