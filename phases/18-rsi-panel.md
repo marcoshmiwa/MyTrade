@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC7
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -11,7 +11,7 @@
 4. Remove RSI 14 → the panel disappears and the price chart fills the space again.
 
 ## Tasks
-- [ ] **T18.1 Split the chart into a price area and a panel** — Covers: F9-AC7
+- [x] **T18.1 Split the chart into a price area and a panel** — Covers: F9-AC7
   - Files: src/chart/paneLayout.ts (new), src/chart/paneLayout.test.ts (new), src/chart/chartLayout.ts
   - Do: `chartLayout.panelShare` = 0.25. `paneLayout(size, hasPanel)` returns `{price, panel}` plot areas: both as wide as the canvas minus the price axis; without a panel the price area takes all the height above the time axis and `panel` is `null`; with a panel the price area keeps 75 % of that height and the panel the 25 % right below it.
   - Done when: `npm test -- paneLayout` passes (no panel → price fills, panel null; panel → 75 % / 25 % split, panel starts where price ends, both end above the time axis).
