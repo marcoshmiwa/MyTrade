@@ -15,7 +15,7 @@
   - Files: src/chart/paneLayout.ts (new), src/chart/paneLayout.test.ts (new), src/chart/chartLayout.ts
   - Do: `chartLayout.panelShare` = 0.25. `paneLayout(size, hasPanel)` returns `{price, panel}` plot areas: both as wide as the canvas minus the price axis; without a panel the price area takes all the height above the time axis and `panel` is `null`; with a panel the price area keeps 75 % of that height and the panel the 25 % right below it.
   - Done when: `npm test -- paneLayout` passes (no panel → price fills, panel null; panel → 75 % / 25 % split, panel starts where price ends, both end above the time axis).
-- [ ] **T18.2 Draw the panel: fixed scale, guide lines, its lines** — Covers: F9-AC7
+- [x] **T18.2 Draw the panel: fixed scale, guide lines, its lines** — Covers: F9-AC7
   - Files: src/chart/ChartPanel.ts (new), src/chart/panelShapes.ts (new), src/chart/panelShapes.test.ts (new), src/chart/chartColors.ts
   - Do: `ChartPanel` = `{lines, range, guides}`. `panelShapes(panel, viewport, plot)`: a border along the panel's top, the price axis for the range widened by 5 % on each side (so 0 and 100 stay inside), a dashed grey (`chartColors.guide` `#9e9e9e`) line across the panel at each guide, then `lineShapes` and `lineLabelShapes` for each line on that scale.
   - Done when: `npm test -- panelShapes` passes (labels include 0 and 100; dashed lines at the y of 30 and 70; a line drawn inside the panel's area; top border at the panel's top).
