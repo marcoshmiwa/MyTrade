@@ -12,7 +12,9 @@ import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IDrawIndicators } from "./chart/IDrawIndicators";
 import type { ChartView } from "./chart/ChartView";
 import { PaintShapes } from "./chart/PaintShapes";
+import { PanChart } from "./chart/PanChart";
 import { RenderChart } from "./chart/RenderChart";
+import type { Viewport } from "./chart/Viewport";
 import { ZoomChart } from "./chart/ZoomChart";
 import { calculateEma } from "./indicators/calculateEma";
 import { calculateRsi } from "./indicators/calculateRsi";
@@ -55,6 +57,20 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
     },
     { passive: false },
   );
+  const panChart = new PanChart(canvas, view, renderChart);
+  let drag: { startX: number; startViewport: Viewport } | null = null;
+  canvas.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    drag = { startX: event.clientX, startViewport: view.viewport };
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (drag) {
+      panChart.execute(drag.startViewport, event.clientX - drag.startX);
+    }
+  });
+  window.addEventListener("pointerup", () => {
+    drag = null;
+  });
   drawIndicators = { execute: () => {} };
 } else {
   const priceChart = createPriceChart(createChart, chartContainer);
