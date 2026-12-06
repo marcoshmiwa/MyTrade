@@ -2,7 +2,7 @@
 - **Milestone:** M3
 - **Covers:** F10-AC1, F10-AC2, F10-AC3
 - **Discovery:** discovery/binance-klines.md
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` and open the app in a fresh browser (no saved key).
@@ -11,7 +11,7 @@
 4. Load while offline → "Network error: could not reach Binance. Check your connection." and the previous candles stay.
 
 ## Tasks
-- [ ] **T20.1 Read Binance klines into candles** — Covers: F10-AC1, F10-AC3
+- [x] **T20.1 Read Binance klines into candles** — Covers: F10-AC1, F10-AC3
   - Files: src/candles/KlinesResponse.ts (new), src/candles/parseKlines.ts (new), src/candles/parseKlines.test.ts (new), src/candles/binanceIntervals.ts (new)
   - Do: implements the discovery recipe. `KlinesResponse` = rows (arrays) or `{code, msg}`. `parseKlines(body)`: rows → candles with `time = openTime / 1000` and numeric open/high/low/close, oldest first as given; an error body → `CandleLoadError("rate-limit", msg)` for code −1003, otherwise `CandleLoadError("provider", msg)`. `binanceIntervals` maps `1h → 1h`, `4h → 4h`, `1day → 1d`, `1week → 1w`.
   - Done when: `npm test -- parseKlines` passes (rows from the discovery → candles with UTC-second times and numbers; −1003 → rate-limit; −1121 "Invalid symbol." → provider with that message).

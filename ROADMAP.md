@@ -75,7 +75,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - **Status:** Active
 - **Features:** F10
 - **Phases:**
-  - **P20** F10-B1, F10-B2 · Load gold from Binance without a key — Covers: F10-AC1, F10-AC2, F10-AC3 · Discovery: binance-klines · Status: Planned
+  - **P20** F10-B1, F10-B2 · Load gold from Binance without a key — Covers: F10-AC1, F10-AC2, F10-AC3 · Discovery: binance-klines · Status: Building
     - Demo: a fresh browser shows real gold candles straight away (no key form); 1h/4h/1W reload from Binance; an offline load shows the network message and keeps the chart.
 
 ### M4 — Any market
