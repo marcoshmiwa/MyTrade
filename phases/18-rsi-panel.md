@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC7
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -25,3 +25,7 @@
   - Done when: `npm test -- chartShapes RenderChart DrawChartIndicators` passes (RSI → panel with range 0–100 and guides 30/70, not on the price pane; no RSI → panel null; with a panel the price area ends at 75 % and the time labels sit under the panel); `npm test` passes; `npm run build` exits 0; demo screenshots show the panel, the panel after zoom/pan, and the full-height price chart after removing RSI.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`): with SMA 20, EMA 50 and RSI 14 the price chart keeps the top three quarters and a panel below shows the 0–100 scale, dashed lines at 30 and 70 and "RSI 14 63.03" (the same latest RSI the lightweight-charts chart showed in M1), with the time labels under the panel; after 10 zoom steps and a 300 px drag the RSI line stayed lined up with the candles above; removing RSI 14 gave the price chart the full height again with the list "SMA 20 ✕". Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - All pane-1 indicators share one panel and its scale (only RSI today); a second panel kind would need `ChartPanel` per pane.
