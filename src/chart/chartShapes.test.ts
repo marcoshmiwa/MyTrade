@@ -22,4 +22,17 @@ describe("chartShapes", () => {
   it("draws nothing without candles", () => {
     expect(chartShapes([], { from: 0, to: 0, barSpacing: 8 }, size)).toEqual([]);
   });
+
+  it("leaves a strip for the time axis below the plot", () => {
+    const shapes = chartShapes(candles, viewport, size);
+    expect(shapes).toContainEqual({ kind: "line", x1: 0, y1: 372, x2: 800, y2: 372, color: "#d0d0d0", width: 1, dashed: false });
+  });
+
+  it("draws the grid before the candles so candles sit on top", () => {
+    const shapes = chartShapes(candles, viewport, size);
+    const firstGrid = shapes.findIndex((shape) => shape.kind === "line" && shape.color === "#eeeeee");
+    const firstBody = shapes.findIndex((shape) => shape.kind === "rect");
+    expect(firstGrid).toBeGreaterThanOrEqual(0);
+    expect(firstGrid).toBeLessThan(firstBody);
+  });
 });

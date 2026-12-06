@@ -29,4 +29,10 @@ describe("priceAxisShapes", () => {
     expect(values[0] - range.min).toBeLessThan(25);
     expect(range.max - values[values.length - 1]).toBeLessThan(25);
   });
+
+  it("draws a grid line across the plot at each label", () => {
+    const shapes = priceAxisShapes({ min: 0, max: 100 }, { ...plot, height: 200 });
+    expect(shapes[1]).toEqual({ kind: "line", x1: 0, y1: 200, x2: 800, y2: 200, color: "#eeeeee", width: 1, dashed: false });
+    expect(shapes.filter((shape) => shape.kind === "line")).toHaveLength(1 + texts(shapes).length);
+  });
 });

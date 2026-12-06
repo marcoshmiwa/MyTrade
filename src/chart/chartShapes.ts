@@ -5,6 +5,8 @@ import { lastPriceShapes } from "./lastPriceShapes";
 import type { PlotArea } from "./PlotArea";
 import { priceAxisShapes } from "./priceAxisShapes";
 import type { Shape } from "./Shape";
+import { timeAxisShapes } from "./timeAxisShapes";
+import { timeTicks } from "./timeTicks";
 import type { Viewport } from "./Viewport";
 import { visiblePriceRange } from "./visiblePriceRange";
 
@@ -12,11 +14,17 @@ export function chartShapes(candles: Candle[], viewport: Viewport, size: { width
   if (viewport.to <= viewport.from) {
     return [];
   }
-  const plot: PlotArea = { left: 0, top: 0, width: size.width - chartLayout.priceAxisWidth, height: size.height };
+  const plot: PlotArea = {
+    left: 0,
+    top: 0,
+    width: size.width - chartLayout.priceAxisWidth,
+    height: size.height - chartLayout.timeAxisHeight,
+  };
   const range = visiblePriceRange(candles, viewport.from, viewport.to);
   return [
-    ...candleShapes(candles, viewport, range, plot),
     ...priceAxisShapes(range, plot),
+    ...timeAxisShapes(timeTicks(candles, viewport, plot), plot),
+    ...candleShapes(candles, viewport, range, plot),
     ...lastPriceShapes(candles[candles.length - 1], range, plot),
   ];
 }
