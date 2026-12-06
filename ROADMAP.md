@@ -61,7 +61,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: scrolling the wheel over a candle zooms in and out around it.
   - **P15** F9-B4 · Pan — Covers: F9-AC4 · Discovery: — · Status: Done
     - Demo: dragging moves through older candles and stops at the first one.
-  - **P16** F9-B5 · Resize and sharpness — Covers: F9-AC5 · Discovery: — · Status: Defined
+  - **P16** F9-B5 · Resize and sharpness — Covers: F9-AC5 · Discovery: — · Status: Planned
     - Demo: resizing the window redraws the chart to fit; text stays sharp on a high-resolution screen.
   - **P17** F9-B6 · Moving-average lines — Covers: F9-AC6 · Discovery: — · Status: Defined
     - Demo: SMA 20 and EMA 50 draw over the candles and stay aligned while zooming and panning.
