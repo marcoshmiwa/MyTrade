@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC2
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -24,3 +24,7 @@
   - Done when: `npm test -- timeAxisShapes priceAxisShapes chartShapes` passes (label centred under its grid line in the axis strip; grid lines span the plot; plot height = canvas height − 28; grid drawn before candles); `npm test` passes; `npm run build` exits 0; demo screenshots on 1D and 1h show the labels and grid.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`): 1D shows day numbers (12, 22, …) with "Aug", "Sep", "Oct", "Nov" at month starts and light grid lines under the candles; switching to 1h shows the day number at each midnight with "12:00" between. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - The newest day label can sit right at the price-axis edge; fine for now, revisit only if it ever overlaps.
