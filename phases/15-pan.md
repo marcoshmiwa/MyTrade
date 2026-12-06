@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC4
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -10,7 +10,7 @@
 3. Keep dragging right → it stops with the first candle at the left edge; dragging left stops with the newest candle at the right edge.
 
 ## Tasks
-- [ ] **T15.1 Pan maths** — Covers: F9-AC4
+- [x] **T15.1 Pan maths** — Covers: F9-AC4
   - Files: src/chart/panViewport.ts (new), src/chart/panViewport.test.ts (new)
   - Do: `panViewport(viewport, candleCount, plotWidth, shiftBars)`: moves the window `shiftBars` candles into the past (negative = towards the newest), keeping the bar spacing; `to` stays within `[min(count, visible), count]` where `visible = floor(plotWidth / barSpacing)`, and `from = max(0, to − visible)`.
   - Done when: `npm test -- panViewport` passes (shift 50 → 50 candles older; shift past the start → first candle at the left edge (`from` 0); shift past the end → newest at the right edge (`to` = count); spacing unchanged).
