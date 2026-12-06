@@ -14,7 +14,7 @@
   - Files: src/chart/zoomViewport.ts (new), src/chart/zoomViewport.test.ts (new), src/chart/chartLayout.ts
   - Do: `zoomViewport(viewport, candleCount, plot, anchorX, factor)`: new bar spacing = `barSpacing × factor`, kept between "all candles fit" (`plot.width / candleCount`) and `chartLayout.maxBarSpacing` (50). The candle whose slot holds `anchorX` gets its centre back at `anchorX` (rounded to a whole candle, so it stays under the cursor). `to` is kept within `[min(count, visible), count]`, and `from = max(0, to − visible)`.
   - Done when: `npm test -- zoomViewport` passes (zoom in → fewer candles, the anchored candle's slot still holds `anchorX`; zoom out → more candles; zooming out far → all candles, from 0 to count; spacing never above 50; newest never past the right edge).
-- [ ] **T14.2 Keep the chart's view and redraw it** — Covers: F9-AC3
+- [x] **T14.2 Keep the chart's view and redraw it** — Covers: F9-AC3
   - Files: src/chart/ChartView.ts (new), src/chart/RenderChart.ts (new), src/chart/IRenderChart.ts (new), src/chart/RenderChart.test.ts (new), src/chart/DrawChartCandles.ts, src/chart/DrawChartCandles.test.ts, src/main.ts
   - Do: `ChartView` = `{candles, viewport}`, one object shared by the chart classes. `RenderChart(canvas, paintShapes, view).execute()` paints `chartShapes` for the view at the canvas size. `DrawChartCandles(canvas, view, renderChart)` stores the candles, resets the viewport with `initialViewport` and renders. `main.ts` wires them for `?chart=own`.
   - Done when: `npm test -- RenderChart DrawChartCandles` passes (render paints the view's shapes at the canvas size; drawing candles stores them, resets the viewport to the newest that fit and renders once); `npm test` passes; `npm run build` exits 0.

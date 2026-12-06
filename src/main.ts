@@ -10,7 +10,9 @@ import { DrawChartCandles } from "./chart/DrawChartCandles";
 import { DrawIndicators } from "./chart/DrawIndicators";
 import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IDrawIndicators } from "./chart/IDrawIndicators";
+import type { ChartView } from "./chart/ChartView";
 import { PaintShapes } from "./chart/PaintShapes";
+import { RenderChart } from "./chart/RenderChart";
 import { calculateEma } from "./indicators/calculateEma";
 import { calculateRsi } from "./indicators/calculateRsi";
 import { calculateSma } from "./indicators/calculateSma";
@@ -40,7 +42,9 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
   chartContainer.append(canvas);
   canvas.width = chartContainer.clientWidth;
   canvas.height = chartContainer.clientHeight;
-  drawCandles = new DrawChartCandles(canvas, new PaintShapes(canvas.getContext("2d")!));
+  const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
+  const renderChart = new RenderChart(canvas, new PaintShapes(canvas.getContext("2d")!), view);
+  drawCandles = new DrawChartCandles(canvas, view, renderChart);
   drawIndicators = { execute: () => {} };
 } else {
   const priceChart = createPriceChart(createChart, chartContainer);

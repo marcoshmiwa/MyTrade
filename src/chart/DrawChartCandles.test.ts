@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { chartShapes } from "./chartShapes";
+import type { ChartView } from "./ChartView";
 import { DrawChartCandles } from "./DrawChartCandles";
-import type { IPaintShapes } from "./IPaintShapes";
 
 const candles = Array.from({ length: 500 }, (_, i) => ({ time: i, open: 10 + i, high: 12 + i, low: 9 + i, close: 11 + i }));
 
 describe("DrawChartCandles", () => {
-  it("paints the shapes for the newest candles that fit, at the canvas size", () => {
-    const painted: Parameters<IPaintShapes["execute"]>[] = [];
-    const canvas = { width: 870, height: 400 };
+  it("stores the candles, shows the newest that fit and renders once", () => {
+    const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 20 } };
+    let renders = 0;
 
-    new DrawChartCandles(canvas, { execute: (...args) => void painted.push(args) }).execute(candles);
+    new DrawChartCandles({ width: 870 }, view, { execute: () => void renders++ }).execute(candles);
 
-    expect(painted).toEqual([[chartShapes(candles, { from: 400, to: 500, barSpacing: 8 }, canvas), 870, 400]]);
+    expect(view.candles).toBe(candles);
+    expect(view.viewport).toEqual({ from: 400, to: 500, barSpacing: 8 });
+    expect(renders).toBe(1);
   });
 });

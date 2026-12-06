@@ -1,19 +1,20 @@
 import type { Candle } from "../candles/Candle";
 import { chartLayout } from "./chartLayout";
-import { chartShapes } from "./chartShapes";
+import type { ChartView } from "./ChartView";
 import type { IDrawCandles } from "./IDrawCandles";
-import type { IPaintShapes } from "./IPaintShapes";
+import type { IRenderChart } from "./IRenderChart";
 import { initialViewport } from "./initialViewport";
 
 export class DrawChartCandles implements IDrawCandles {
   constructor(
-    private readonly canvas: { width: number; height: number },
-    private readonly paintShapes: IPaintShapes,
+    private readonly canvas: { width: number },
+    private readonly view: ChartView,
+    private readonly renderChart: IRenderChart,
   ) {}
 
   execute(candles: Candle[]): void {
-    const { width, height } = this.canvas;
-    const viewport = initialViewport(candles.length, width - chartLayout.priceAxisWidth);
-    this.paintShapes.execute(chartShapes(candles, viewport, { width, height }), width, height);
+    this.view.candles = candles;
+    this.view.viewport = initialViewport(candles.length, this.canvas.width - chartLayout.priceAxisWidth);
+    this.renderChart.execute();
   }
 }
