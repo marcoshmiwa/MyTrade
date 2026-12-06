@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC2
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -10,7 +10,7 @@
 3. Switch to 1h → expect hour labels (e.g. "12:00") with the day number where a new day starts.
 
 ## Tasks
-- [ ] **T13.1 Name the time boundary between two candles** — Covers: F9-AC2
+- [x] **T13.1 Name the time boundary between two candles** — Covers: F9-AC2
   - Files: src/chart/timeBoundary.ts (new), src/chart/timeBoundary.test.ts (new)
   - Do: `timeBoundary(previous, current)` (UTC seconds) returns the largest calendar unit that changed between the two candles, as `{weight, text}`: year → 5, "2026"; month → 4, "Nov"; day → 3, "27"; hour divisible by 6 → 2, "06:00"; other hour → 1, "13:00". All in UTC.
   - Done when: `npm test -- timeBoundary` passes (year, month, day, 6-hour and plain hour cases; a week candle crossing a month gives the month).
