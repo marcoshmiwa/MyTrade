@@ -28,7 +28,7 @@
     - `lastPriceShapes`: dashed line across the plot at the last close and a label on the axis in the last candle's colour with the close in white.
     - `chartShapes(candles, viewport, size)`: plot = size minus the price axis, range from `visiblePriceRange`, then all of the above; no candles → no shapes.
   - Done when: `npm test -- candleShapes priceAxisShapes lastPriceShapes chartShapes` passes (colours; wick/body positions; labels like "2650.00" within one step of the visible low and high; last-price label text, y and colour; newest body ends within one bar of the plot's right edge; no candles → no shapes).
-- [ ] **T12.4 Paint shapes on the canvas** — Covers: F9-AC1
+- [x] **T12.4 Paint shapes on the canvas** — Covers: F9-AC1
   - Files: src/chart/PaintShapes.ts (new), src/chart/IPaintShapes.ts (new), src/chart/PaintShapes.test.ts (new)
   - Do: `PaintShapes(context)` (injected subset of `CanvasRenderingContext2D`); `execute(shapes, width, height)` clears, then fills rects, strokes lines (dashed when asked) and writes text in 12px system-ui, vertically centred.
   - Done when: `npm test -- PaintShapes` passes with a fake context recording calls (clear first; rect → `fillRect` with its colour; dashed line sets then resets the dash; text → `fillText` with its alignment).
