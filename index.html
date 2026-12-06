@@ -18,8 +18,8 @@
       #indicator-list button { border: 0; background: none; cursor: pointer; padding: 0 2px; }
       #message { padding: 8px 12px; background: #fdecea; color: #8a1c13; border-bottom: 1px solid #f5c2bd; }
       #message[hidden] { display: none; }
-      #chart { flex: 1; min-height: 0; }
-      #chart canvas { display: block; }
+      #chart { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+      #chart canvas { display: block; position: absolute; left: 0; top: 0; }
     </style>
   </head>
   <body>

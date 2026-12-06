@@ -14,6 +14,7 @@ import type { ChartView } from "./chart/ChartView";
 import { PaintShapes } from "./chart/PaintShapes";
 import { PanChart } from "./chart/PanChart";
 import { RenderChart } from "./chart/RenderChart";
+import { ResizeChart } from "./chart/ResizeChart";
 import type { Viewport } from "./chart/Viewport";
 import { ZoomChart } from "./chart/ZoomChart";
 import { calculateEma } from "./indicators/calculateEma";
@@ -43,12 +44,16 @@ let drawIndicators: IDrawIndicators;
 if (new URLSearchParams(location.search).get("chart") === "own") {
   const canvas = document.createElement("canvas");
   chartContainer.append(canvas);
-  canvas.width = chartContainer.clientWidth;
-  canvas.height = chartContainer.clientHeight;
+  const context = canvas.getContext("2d")!;
+  const size = { width: 0, height: 0 };
   const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
-  const renderChart = new RenderChart(canvas, new PaintShapes(canvas.getContext("2d")!), view);
-  drawCandles = new DrawChartCandles(canvas, view, renderChart);
-  const zoomChart = new ZoomChart(canvas, view, renderChart);
+  const renderChart = new RenderChart(size, new PaintShapes(context), view);
+  drawCandles = new DrawChartCandles(size, view, renderChart);
+  const resizeChart = new ResizeChart(canvas, context, size, view, renderChart);
+  new ResizeObserver(([entry]) =>
+    resizeChart.execute(entry.contentRect.width, entry.contentRect.height, devicePixelRatio),
+  ).observe(chartContainer);
+  const zoomChart = new ZoomChart(size, view, renderChart);
   canvas.addEventListener(
     "wheel",
     (event) => {
@@ -57,7 +62,7 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
     },
     { passive: false },
   );
-  const panChart = new PanChart(canvas, view, renderChart);
+  const panChart = new PanChart(size, view, renderChart);
   let drag: { startX: number; startViewport: Viewport } | null = null;
   canvas.addEventListener("pointerdown", (event) => {
     event.preventDefault();
