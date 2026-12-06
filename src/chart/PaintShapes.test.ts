@@ -72,4 +72,22 @@ describe("PaintShapes", () => {
     expect(calls).toContainEqual(["fillText", "#333", "left", "25.00", 806, 75]);
     expect((context as { textBaseline: string }).textBaseline).toBe("middle");
   });
+
+  it("strokes a path as one solid line through its points", () => {
+    const { calls, context } = fakeContext();
+    new PaintShapes(context).execute(
+      [{ kind: "path", points: [[0, 10], [5, 20], [10, 15]], color: "#2962FF", width: 2 }],
+      800,
+      600,
+    );
+    expect(calls.slice(1)).toEqual([
+      ["setLineDash", []],
+      ["beginPath"],
+      ["moveTo", 0, 10],
+      ["lineTo", 5, 20],
+      ["lineTo", 10, 15],
+      ["stroke", "#2962FF", 2],
+      ["setLineDash", []],
+    ]);
+  });
 });

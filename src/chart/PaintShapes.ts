@@ -39,6 +39,13 @@ export class PaintShapes implements IPaintShapes {
         context.moveTo(shape.x1, shape.y1);
         context.lineTo(shape.x2, shape.y2);
         context.stroke();
+      } else if (shape.kind === "path") {
+        context.strokeStyle = shape.color;
+        context.lineWidth = shape.width;
+        context.setLineDash([]);
+        context.beginPath();
+        shape.points.forEach(([x, y], index) => (index === 0 ? context.moveTo(x, y) : context.lineTo(x, y)));
+        context.stroke();
       } else {
         context.fillStyle = shape.color;
         context.textAlign = shape.align;

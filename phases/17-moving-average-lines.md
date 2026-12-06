@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC6
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -11,7 +11,7 @@
 4. Remove SMA 20 → only the EMA line remains.
 
 ## Tasks
-- [ ] **T17.1 Draw a line through the visible values** — Covers: F9-AC6
+- [x] **T17.1 Draw a line through the visible values** — Covers: F9-AC6
   - Files: src/chart/Shape.ts, src/chart/PaintShapes.ts, src/chart/PaintShapes.test.ts, src/chart/ChartLine.ts (new), src/chart/lineShapes.ts (new), src/chart/lineShapes.test.ts (new)
   - Do: `Shape` gains `path {points: [x, y][], color, width}`; `PaintShapes` strokes it as one solid path (moveTo the first point, lineTo the rest). `ChartLine` = `{label, color, values}` (one value or `null` per candle). `lineShapes(line, viewport, range, plot)` = one path through the visible non-null values at `indexToX` / `priceToY`, width 2; no shape when fewer than two points are visible.
   - Done when: `npm test -- PaintShapes lineShapes` passes (path painted as moveTo + lineTo in its colour; nulls skipped; only visible candles used; positions match the candles; fewer than two points → no shape).
