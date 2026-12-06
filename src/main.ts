@@ -13,6 +13,7 @@ import type { IDrawIndicators } from "./chart/IDrawIndicators";
 import type { ChartView } from "./chart/ChartView";
 import { PaintShapes } from "./chart/PaintShapes";
 import { RenderChart } from "./chart/RenderChart";
+import { ZoomChart } from "./chart/ZoomChart";
 import { calculateEma } from "./indicators/calculateEma";
 import { calculateRsi } from "./indicators/calculateRsi";
 import { calculateSma } from "./indicators/calculateSma";
@@ -45,6 +46,15 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
   const view: ChartView = { candles: [], viewport: { from: 0, to: 0, barSpacing: 8 } };
   const renderChart = new RenderChart(canvas, new PaintShapes(canvas.getContext("2d")!), view);
   drawCandles = new DrawChartCandles(canvas, view, renderChart);
+  const zoomChart = new ZoomChart(canvas, view, renderChart);
+  canvas.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      zoomChart.execute(event.offsetX, event.deltaY < 0);
+    },
+    { passive: false },
+  );
   drawIndicators = { execute: () => {} };
 } else {
   const priceChart = createPriceChart(createChart, chartContainer);
