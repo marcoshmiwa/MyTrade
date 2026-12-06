@@ -25,7 +25,7 @@
 - One method per file: one class, one method, no private helpers (helpers are their own classes or functions)
 - Naming: actions with dependencies are classes with one `execute()` and an interface — `FetchCandles.ts` → `FetchCandles.execute()`, `IFetchCandles.ts`; pure functions take the file's name — `calculateSma.ts` → `export function calculateSma`
 - Exempt: data-only types (`Candle`, `Timeframe`); test files (`calculateSma.test.ts`, many tests)
-- Patterns: none
+- Patterns: the chart is a list of plain shapes (rect, line, text) built by pure functions and painted by one canvas class (`PaintShapes`) — keeps all chart logic testable without a canvas
 - Rules:
   - Code in `candles/`, `indicators/`, `settings/` and the chart maths (visible range, scales, ticks, pane layout) never touches the DOM or the canvas; only the chart's draw classes do, through an injected drawing context
   - Candle time is UTC seconds; candles sit at evenly spaced x positions by index, so nights and weekends leave no gaps
