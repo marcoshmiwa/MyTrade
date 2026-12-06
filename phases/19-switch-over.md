@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC8
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/` (no `?chart=own`).
@@ -21,3 +21,8 @@
   - Done when: `npm ls lightweight-charts` prints `(empty)`; `grep -rli "lightweight\|tradingview" src dist` finds nothing after `npm run build`; `npm test` passes; `npm audit` reports 0 vulnerabilities.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, plain `/`): MyTrade's own chart with no TradingView logo; the M1 demo scenarios P01–P11 were replayed on the new engine and all behaved as in M1 (key form without a key and no request; key saved trimmed; "Invalid API key" with the form; network and rate-limit messages keeping the candles; 1D → 1h → 1W → 4h requests with hour labels on 1h; SMA 20 / EMA 50 added, EMA defaulting to 50, SMA removed leaving EMA; periods 0, 600 and 2.5 rejected with "Period must be a whole number from 1 to 500."; SMA recalculated on 1h; RSI 14 panel added and removed). `npm ls lightweight-charts` → `(empty)`; no "lightweight" or "tradingview" in `src` or `dist`. Live-key run: `not run`.
+- **Vulnerability scan:** `npm audit`: 0 vulnerabilities (2026-12-06, after removing lightweight-charts).
+- **Notes:**
+  - The harness's commit helper used `git add` on deleted paths, which fails; T19.2 was committed with `git add -A` instead.
+  - Convention sweep over `src/chart/`: every file has one function or class with one method and its test; `PaintShapes.ts` also exports the data-only `PaintContext` type (exempt).

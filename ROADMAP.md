@@ -50,7 +50,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: removing RSI makes the price chart fill the space again.
 
 ### M2 — Own chart engine: the same screen as M1, drawn by MyTrade's own code
-- **Status:** Active
+- **Status:** Done
 - **Features:** F9
 - **Phases:** built behind a temporary `?chart=own` address until P19 makes the new engine the only chart and removes the switch
   - **P12** F9-B1 · Candles and price axis — Covers: F9-AC1 · Discovery: — · Status: Done
@@ -67,7 +67,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: SMA 20 and EMA 50 draw over the candles and stay aligned while zooming and panning.
   - **P18** F9-B7 · RSI panel — Covers: F9-AC7 · Discovery: — · Status: Done
     - Demo: RSI 14 appears below with 0–100 and 30/70 lines, then disappears when removed.
-  - **P19** F9-B8 · Switch over and remove TradingView — Covers: F9-AC8 · Discovery: — · Status: Building
+  - **P19** F9-B8 · Switch over and remove TradingView — Covers: F9-AC8 · Discovery: — · Status: Done
     - Demo: the normal address shows MyTrade's chart, the M1 demos pass, and lightweight-charts is gone.
 
 ### M3 — Any market
@@ -89,6 +89,8 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
 - Multi-chart layouts
 - Choice of data provider
 - Crosshair with OHLC readout on hover
+- Touch zoom and pan (pinch, one-finger drag) for phones and tablets — natural fit for M5 (installable)
+- Redraw when the screen's pixel ratio changes without a resize (window moved to another monitor)
 
 ## Learnings
 - 2026-11-29 (M1): The user asked for "AUXUSD"; interpreted as XAUUSD, the standard code for spot gold in US dollars. Data comes from Twelve Data with a key each user brings, so M1 needs no server.
@@ -101,3 +103,9 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
   - Change next: start M2 with a discovery using a real key (XAU/USD on the free plan, symbol search endpoint, credit cost per call).
 - 2026-12-03 (re-plan): The user does not want TradingView's chart library (lightweight-charts) to draw the chart, so MyTrade gets its own chart engine. New feature F9 and milestone M2 (Own chart engine) were inserted before "Any market"; the later milestones moved down one (M3 Any market, M4 Live and personal, M5 Installable); the M1 retro's "start M2 with a discovery" now applies to M3. Crosshair joins the OHLC-on-hover backlog item. Open question: whether gold data moves from Twelve Data to Binance PAXGUSDT (keyless, tested 2026-11-30); Twelve Data's support pages put commodities in the paid Grow plan.
 - 2026-12-06 (M2 / P12): The own chart engine draws as a list of plain shapes painted by one canvas class; candles, price axis and last price passed the headless demo on the first try, so the approach holds for the remaining M2 phases.
+- 2026-12-06 (M2 retro): Milestone done — 8 phases (P12–P19), 169 tests, `npm audit` 0 vulnerabilities; MyTrade now draws every chart itself on Canvas 2D and lightweight-charts is gone.
+  - Worked: building as a list of plain shapes painted by one canvas class kept every piece testable without a browser; the `?chart=own` switch kept the app working through all of M2; the new engine shows exactly the M1 values for the same data (SMA 20 2844.14, EMA 50 2817.31, RSI 14 63.03) and all eleven M1 demos replayed unchanged.
+  - Worked: headless-browser demos caught what unit tests could not again — the last-price mark leaving the plot when zoomed (T14.4) and the canvas not filling its area before P16.
+  - Didn't: still no live Twelve Data key run, and the data-source question (Twelve Data free plan may not include XAU/USD; Binance PAXGUSDT is keyless) is still open; the demo harness still lives only in a temporary folder.
+  - Change next: settle the gold data source before M3 (Any market) — it decides which symbols M3 can search — and move the demo harness into the repo.
+
