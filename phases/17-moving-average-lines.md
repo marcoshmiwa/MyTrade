@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC6
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -25,3 +25,9 @@
   - Done when: `npm test -- DrawChartIndicators` passes (SMA and EMA become two labelled lines with their calculated values and colours by id; removing one leaves the other with its colour; RSI is not drawn on the price pane; renders once); `npm test` passes; `npm run build` exits 0; demo screenshots show both lines with labels, zoomed and after removing SMA.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`): adding SMA 20 and EMA 50 drew a blue and an orange line with "SMA 20 2844.14" and "EMA 50 2817.31" on the price axis — the same latest values the lightweight-charts chart showed for this data in M1; after 8 zoom steps and a 200 px drag both lines stayed on their candles; removing SMA 20 left only the orange EMA line and the list "EMA 50 ✕". Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Fix during T17.2: `Array.findLast` is not in the ES2022 lib this project targets; used `filter(...).at(-1)`.
+  - Line labels show the latest value even when the newest candle is panned out of view (as the last-price mark does); hidden only when that value is outside the visible prices.
+  - `indicatorPalette` duplicates the palette inside the old `DrawIndicators`; P19 deletes the old drawer.
