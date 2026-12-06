@@ -6,7 +6,11 @@ import type { Timeframe } from "./candles/Timeframe";
 import type { ChartState } from "./ChartState";
 import { createPriceChart } from "./chart/createPriceChart";
 import { DrawCandles } from "./chart/DrawCandles";
+import { DrawChartCandles } from "./chart/DrawChartCandles";
 import { DrawIndicators } from "./chart/DrawIndicators";
+import type { IDrawCandles } from "./chart/IDrawCandles";
+import type { IDrawIndicators } from "./chart/IDrawIndicators";
+import { PaintShapes } from "./chart/PaintShapes";
 import { calculateEma } from "./indicators/calculateEma";
 import { calculateRsi } from "./indicators/calculateRsi";
 import { calculateSma } from "./indicators/calculateSma";
@@ -24,15 +28,30 @@ import { ToggleKeyForm } from "./ui/ToggleKeyForm";
 const keyForm = document.getElementById("key-form") as HTMLFormElement;
 const timeframeSelect = document.getElementById("timeframe") as HTMLSelectElement;
 const selectedTimeframe = () => timeframeSelect.value as Timeframe;
-const priceChart = createPriceChart(createChart, document.getElementById("chart")!);
+const chartContainer = document.getElementById("chart")!;
 const state: ChartState = { candles: [], indicators: [], nextId: 1 };
 const showMessage = new ShowMessage(document.getElementById("message")!);
-const drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi });
+
+// Temporary during M2: `?chart=own` uses MyTrade's own chart engine; P19 makes it the only chart.
+let drawCandles: IDrawCandles;
+let drawIndicators: IDrawIndicators;
+if (new URLSearchParams(location.search).get("chart") === "own") {
+  const canvas = document.createElement("canvas");
+  chartContainer.append(canvas);
+  canvas.width = chartContainer.clientWidth;
+  canvas.height = chartContainer.clientHeight;
+  drawCandles = new DrawChartCandles(canvas, new PaintShapes(canvas.getContext("2d")!));
+  drawIndicators = { execute: () => {} };
+} else {
+  const priceChart = createPriceChart(createChart, chartContainer);
+  drawCandles = new DrawCandles(priceChart.candleSeries);
+  drawIndicators = new DrawIndicators(priceChart.chart, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi });
+}
 
 const showChart = new ShowChart(
   new ReadApiKey(localStorage),
   new FetchCandles(new HttpGet(fetch.bind(globalThis))),
-  new DrawCandles(priceChart.candleSeries),
+  drawCandles,
   new ToggleKeyForm(keyForm),
   showMessage,
   state,

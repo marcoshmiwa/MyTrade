@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC1
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Review
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -32,7 +32,7 @@
   - Files: src/chart/PaintShapes.ts (new), src/chart/IPaintShapes.ts (new), src/chart/PaintShapes.test.ts (new)
   - Do: `PaintShapes(context)` (injected subset of `CanvasRenderingContext2D`); `execute(shapes, width, height)` clears, then fills rects, strokes lines (dashed when asked) and writes text in 12px system-ui, vertically centred.
   - Done when: `npm test -- PaintShapes` passes with a fake context recording calls (clear first; rect → `fillRect` with its colour; dashed line sets then resets the dash; text → `fillText` with its alignment).
-- [ ] **T12.5 Show it behind `?chart=own`** — Covers: F9-AC1
+- [x] **T12.5 Show it behind `?chart=own`** — Covers: F9-AC1
   - Files: src/chart/DrawChartCandles.ts (new), src/chart/DrawChartCandles.test.ts (new), src/main.ts, index.html
   - Do: `DrawChartCandles(canvas, paintShapes)` implements `IDrawCandles`: `initialViewport` for the canvas width minus the axis, then paints `chartShapes`. `main.ts`: with `?chart=own`, add a canvas sized to `#chart` and wire `DrawChartCandles` plus a do-nothing `IDrawIndicators` (indicators arrive in P17); otherwise wire as today. `index.html`: `#chart canvas { display: block }`.
   - Done when: `npm test -- DrawChartCandles` passes (paints the shapes for the newest candles at the canvas size); `npm test` passes; `npm run build` exits 0; the demo screenshot of `?chart=own` shows candles, axis and last-price label with no TradingView logo.
