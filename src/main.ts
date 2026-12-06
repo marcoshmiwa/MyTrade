@@ -7,6 +7,7 @@ import type { ChartState } from "./ChartState";
 import { createPriceChart } from "./chart/createPriceChart";
 import { DrawCandles } from "./chart/DrawCandles";
 import { DrawChartCandles } from "./chart/DrawChartCandles";
+import { DrawChartIndicators } from "./chart/DrawChartIndicators";
 import { DrawIndicators } from "./chart/DrawIndicators";
 import type { IDrawCandles } from "./chart/IDrawCandles";
 import type { IDrawIndicators } from "./chart/IDrawIndicators";
@@ -76,7 +77,7 @@ if (new URLSearchParams(location.search).get("chart") === "own") {
   window.addEventListener("pointerup", () => {
     drag = null;
   });
-  drawIndicators = { execute: () => {} };
+  drawIndicators = new DrawChartIndicators(view, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi }, renderChart);
 } else {
   const priceChart = createPriceChart(createChart, chartContainer);
   drawCandles = new DrawCandles(priceChart.candleSeries);
