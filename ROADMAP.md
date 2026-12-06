@@ -63,7 +63,7 @@ MyTrade is a free, open-source charting app in the spirit of TradingView: anyone
     - Demo: dragging moves through older candles and stops at the first one.
   - **P16** F9-B5 · Resize and sharpness — Covers: F9-AC5 · Discovery: — · Status: Done
     - Demo: resizing the window redraws the chart to fit; text stays sharp on a high-resolution screen.
-  - **P17** F9-B6 · Moving-average lines — Covers: F9-AC6 · Discovery: — · Status: Defined
+  - **P17** F9-B6 · Moving-average lines — Covers: F9-AC6 · Discovery: — · Status: Planned
     - Demo: SMA 20 and EMA 50 draw over the candles and stay aligned while zooming and panning.
   - **P18** F9-B7 · RSI panel — Covers: F9-AC7 · Discovery: — · Status: Defined
     - Demo: RSI 14 appears below with 0–100 and 30/70 lines, then disappears when removed.
