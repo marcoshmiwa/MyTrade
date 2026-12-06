@@ -15,7 +15,7 @@
   - Files: src/main.ts
   - Do: remove the `?chart=own` switch and the lightweight-charts branch; `main.ts` always creates the canvas and wires `DrawChartCandles`, `DrawChartIndicators`, `ResizeChart`, `ZoomChart` and `PanChart` as today's own branch does.
   - Done when: `npm test` passes; `npm run build` exits 0; the demo screenshot of `/` shows the own chart with no TradingView logo.
-- [ ] **T19.2 Remove lightweight-charts and its drawers** — Covers: F9-AC8
+- [x] **T19.2 Remove lightweight-charts and its drawers** — Covers: F9-AC8
   - Files: package.json, package-lock.json, src/chart/DrawCandles.ts, src/chart/DrawCandles.test.ts, src/chart/DrawIndicators.ts, src/chart/DrawIndicators.test.ts, src/chart/PriceChart.ts, src/chart/createPriceChart.ts, src/chart/createPriceChart.test.ts, src/chart/toLineData.ts, src/chart/toLineData.test.ts, TECH-SPEC.md
   - Do: delete the listed lightweight-charts files (all unused after T19.1); `npm uninstall lightweight-charts`; TECH-SPEC `## Stack` drops the "stays in package.json until M2" note and `## Testing` keeps only the canvas fakes.
   - Done when: `npm ls lightweight-charts` prints `(empty)`; `grep -rli "lightweight\|tradingview" src dist` finds nothing after `npm run build`; `npm test` passes; `npm audit` reports 0 vulnerabilities.

@@ -5,10 +5,10 @@
 
 ## Stack
 - Runtime (tooling only): Node.js 26 LTS (26.13.1) — runs build and tests; the app itself has no server; CVE status: not scanned (runtime, not covered by npm audit)
-- Language: TypeScript 7.0.2 — type safety for price math; CVE status: npm audit 0 findings (2026-11-29)
-- Build: Vite 8.4.0 — dev server and static build, output hostable as plain files; CVE status: npm audit 0 findings (2026-11-29)
-- Chart: MyTrade's own engine on the browser's built-in Canvas 2D API — the user wants charts drawn by MyTrade's own code; no dependency, so nothing to scan. lightweight-charts 5.3.0 stays in `package.json` only until M2 replaces every use of it, then it is removed
-- Tests: Vitest 5.1.2 — native to Vite, no extra config; CVE status: npm audit 0 findings (2026-11-29)
+- Language: TypeScript 7.0.2 — type safety for price math; CVE status: npm audit 0 findings (2026-12-06)
+- Build: Vite 8.4.0 — dev server and static build, output hostable as plain files; CVE status: npm audit 0 findings (2026-12-06)
+- Chart: MyTrade's own engine on the browser's built-in Canvas 2D API — the user wants charts drawn by MyTrade's own code; no dependency, so nothing to scan
+- Tests: Vitest 5.1.2 — native to Vite, no extra config; CVE status: npm audit 0 findings (2026-12-06)
 - UI: plain DOM, no framework
 - Rejected: React/Vue — M1 UI is one chart and one toolbar
 - Rejected: Electron/Tauri/React Native — M1 is web; mobile browsers work; installable apps are M5
