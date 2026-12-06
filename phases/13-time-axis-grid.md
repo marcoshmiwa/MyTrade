@@ -14,7 +14,7 @@
   - Files: src/chart/timeBoundary.ts (new), src/chart/timeBoundary.test.ts (new)
   - Do: `timeBoundary(previous, current)` (UTC seconds) returns the largest calendar unit that changed between the two candles, as `{weight, text}`: year → 5, "2026"; month → 4, "Nov"; day → 3, "27"; hour divisible by 6 → 2, "06:00"; other hour → 1, "13:00". All in UTC.
   - Done when: `npm test -- timeBoundary` passes (year, month, day, 6-hour and plain hour cases; a week candle crossing a month gives the month).
-- [ ] **T13.2 Pick time labels that fit** — Covers: F9-AC2
+- [x] **T13.2 Pick time labels that fit** — Covers: F9-AC2
   - Files: src/chart/TimeTick.ts (new), src/chart/timeTicks.ts (new), src/chart/timeTicks.test.ts (new), src/chart/chartLayout.ts
   - Do: `TimeTick` = `{x, text}`. `timeTicks(candles, viewport, plot)` takes each visible candle after the first candle of the data with its `timeBoundary`, keeps the highest weights first (newest first within a weight) while each label is at least `chartLayout.timeLabelGap` (80 px) from those already kept, and returns them left to right at `indexToX`.
   - Done when: `npm test -- timeTicks` passes (daily candles over three months → month names at month starts plus day numbers, none closer than 80 px; hourly candles over three days → day numbers at midnight plus hours; returned in x order).
