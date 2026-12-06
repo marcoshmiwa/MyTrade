@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC3
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -10,7 +10,7 @@
 3. Scroll down → more, narrower candles, until all 500 are visible; further scrolling changes nothing.
 
 ## Tasks
-- [ ] **T14.1 Zoom maths** — Covers: F9-AC3
+- [x] **T14.1 Zoom maths** — Covers: F9-AC3
   - Files: src/chart/zoomViewport.ts (new), src/chart/zoomViewport.test.ts (new), src/chart/chartLayout.ts
   - Do: `zoomViewport(viewport, candleCount, plot, anchorX, factor)`: new bar spacing = `barSpacing × factor`, kept between "all candles fit" (`plot.width / candleCount`) and `chartLayout.maxBarSpacing` (50). The candle whose slot holds `anchorX` gets its centre back at `anchorX` (rounded to a whole candle, so it stays under the cursor). `to` is kept within `[min(count, visible), count]`, and `from = max(0, to − visible)`.
   - Done when: `npm test -- zoomViewport` passes (zoom in → fewer candles, the anchored candle's slot still holds `anchorX`; zoom out → more candles; zooming out far → all candles, from 0 to count; spacing never above 50; newest never past the right edge).
