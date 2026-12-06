@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC3
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -28,3 +28,7 @@
   - Done when: `npm test -- lastPriceShapes` passes (close above the range → no shapes; below → no shapes; inside → line, box and label as before); `npm test` passes; `npm run build` exits 0.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`, synthetic wheel events): 12 wheel-ups at x = 900 widened the candles to ~6 weeks on screen with the same red 22-Oct candle still under the marker; 40 wheel-downs showed all 500 candles (Jul 2025 – Nov 2026, "2026" at the year change). The zoomed-in shot exposed the last-price mark drifting outside the plot — fixed by T14.4. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - Zoom keeps whole-candle positions (no fractional scroll), so the anchored candle can shift by up to half a bar; it stays under the cursor, which is what F9-AC3 asks.
