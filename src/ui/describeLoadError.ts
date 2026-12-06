@@ -5,13 +5,11 @@ export function describeLoadError(error: unknown): string {
     return `Unexpected error: ${(error as Error).message}`;
   }
   switch (error.reason) {
-    case "invalid-key":
-      return "Invalid API key. Enter a valid Twelve Data key.";
     case "rate-limit":
-      return "Twelve Data rate limit reached (free plan: 8 requests per minute). Try again in a minute.";
+      return "Binance rate limit reached. Try again in a minute.";
     case "network":
-      return "Network error: could not reach Twelve Data. Check your connection.";
+      return "Network error: could not reach Binance. Check your connection.";
     case "provider":
-      return `Twelve Data error: ${error.message}`;
+      return `Binance error: ${error.message}`;
   }
 }

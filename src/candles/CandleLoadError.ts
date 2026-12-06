@@ -1,4 +1,4 @@
-export type CandleLoadErrorReason = "invalid-key" | "rate-limit" | "network" | "provider";
+export type CandleLoadErrorReason = "rate-limit" | "network" | "provider";
 
 export class CandleLoadError extends Error {
   constructor(

@@ -11,50 +11,34 @@ class FakeHttpGet implements IHttpGet {
   }
 }
 
-const okBody = {
-  status: "ok",
-  values: [{ datetime: "2026-11-27", open: "2655.25", high: "2670", low: "2650.75", close: "2668.40" }],
-};
+const rows = [[1796515200000, "3753.94000000", "3765.28000000", "3751.83000000", "3760.63000000", "2053.3", 1796601599999]];
 
 describe("FetchCandles", () => {
-  it("requests 500 XAU/USD candles for the timeframe, oldest first, in UTC", async () => {
-    const http = new FakeHttpGet(okBody);
+  it("requests 500 PAXG/USDT daily candles from Binance with no key", async () => {
+    const http = new FakeHttpGet(rows);
 
-    await new FetchCandles(http).execute("my-key", "1day");
+    await new FetchCandles(http).execute("1day");
 
     const url = new URL(http.urls[0]);
-    expect(url.origin + url.pathname).toBe("https://api.twelvedata.com/time_series");
-    expect(Object.fromEntries(url.searchParams)).toEqual({
-      symbol: "XAU/USD",
-      interval: "1day",
-      outputsize: "500",
-      order: "asc",
-      timezone: "UTC",
-      apikey: "my-key",
-    });
+    expect(url.origin + url.pathname).toBe("https://data-api.binance.vision/api/v3/klines");
+    expect(Object.fromEntries(url.searchParams)).toEqual({ symbol: "PAXGUSDT", interval: "1d", limit: "500" });
   });
 
-  it.each(["1h", "4h", "1week"] as const)("sends %s as the interval", async (timeframe) => {
-    const http = new FakeHttpGet(okBody);
+  it.each([
+    ["1h", "1h"],
+    ["4h", "4h"],
+    ["1week", "1w"],
+  ] as const)("sends %s as Binance interval %s", async (timeframe, interval) => {
+    const http = new FakeHttpGet(rows);
 
-    await new FetchCandles(http).execute("my-key", timeframe);
+    await new FetchCandles(http).execute(timeframe);
 
-    expect(new URL(http.urls[0]).searchParams.get("interval")).toBe(timeframe);
-  });
-
-  it("URL-encodes the API key", async () => {
-    const http = new FakeHttpGet(okBody);
-
-    await new FetchCandles(http).execute("a&b=c", "1day");
-
-    expect(http.urls[0]).toContain("apikey=a%26b%3Dc");
+    expect(new URL(http.urls[0]).searchParams.get("interval")).toBe(interval);
   });
 
   it("returns the parsed candles", async () => {
-    const candles = await new FetchCandles(new FakeHttpGet(okBody)).execute("my-key", "1day");
+    const candles = await new FetchCandles(new FakeHttpGet(rows)).execute("1day");
 
-    expect(candles).toEqual([
-      { time: Date.UTC(2026, 10, 27) / 1000, open: 2655.25, high: 2670, low: 2650.75, close: 2668.4 },
-    ]);
+    expect(candles).toEqual([{ time: 1796515200, open: 3753.94, high: 3765.28, low: 3751.83, close: 3760.63 }]);
   });
 });

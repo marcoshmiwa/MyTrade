@@ -18,15 +18,10 @@ import { calculateSma } from "./indicators/calculateSma";
 import { defaultPeriods } from "./indicators/defaultPeriods";
 import type { IndicatorKind } from "./indicators/IndicatorKind";
 import { RemoveIndicator } from "./RemoveIndicator";
-import { ReadApiKey } from "./settings/ReadApiKey";
-import { SaveApiKey } from "./settings/SaveApiKey";
 import { ShowChart } from "./ShowChart";
-import { SubmitApiKey } from "./SubmitApiKey";
 import { RenderIndicatorList } from "./ui/RenderIndicatorList";
 import { ShowMessage } from "./ui/ShowMessage";
-import { ToggleKeyForm } from "./ui/ToggleKeyForm";
 
-const keyForm = document.getElementById("key-form") as HTMLFormElement;
 const timeframeSelect = document.getElementById("timeframe") as HTMLSelectElement;
 const selectedTimeframe = () => timeframeSelect.value as Timeframe;
 const chartContainer = document.getElementById("chart")!;
@@ -70,21 +65,12 @@ window.addEventListener("pointerup", () => {
 const drawIndicators = new DrawChartIndicators(view, { sma: calculateSma, ema: calculateEma, rsi: calculateRsi }, renderChart);
 
 const showChart = new ShowChart(
-  new ReadApiKey(localStorage),
   new FetchCandles(new HttpGet(fetch.bind(globalThis))),
   drawCandles,
-  new ToggleKeyForm(keyForm),
   showMessage,
   state,
   drawIndicators,
 );
-
-const submitApiKey = new SubmitApiKey(new SaveApiKey(localStorage), showChart);
-
-keyForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  submitApiKey.execute((document.getElementById("api-key") as HTMLInputElement).value, selectedTimeframe());
-});
 
 const indicatorForm = document.getElementById("indicator-form") as HTMLFormElement;
 const indicatorKind = document.getElementById("indicator-kind") as HTMLSelectElement;

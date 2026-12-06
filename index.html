@@ -9,8 +9,6 @@
       body { display: flex; flex-direction: column; }
       #toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; }
       #toolbar strong { margin-right: 8px; }
-      #key-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
-      #key-form[hidden] { display: none; }
       #indicator-form { display: flex; gap: 6px; align-items: center; margin-left: 16px; }
       #indicator-period { width: 4em; }
       #indicator-list { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -24,7 +22,7 @@
   </head>
   <body>
     <header id="toolbar">
-      <strong>XAU/USD</strong>
+      <strong title="PAXG is a token backed by one troy ounce of gold">Gold · PAXG/USDT (Binance)</strong>
       <label for="timeframe">Timeframe</label>
       <select id="timeframe">
         <option value="1h">1h</option>
@@ -44,12 +42,6 @@
       </form>
       <ul id="indicator-list"></ul>
     </header>
-    <form id="key-form" hidden>
-      <label for="api-key">Twelve Data API key</label>
-      <input id="api-key" name="api-key" required autocomplete="off" size="36" />
-      <button type="submit">Save</button>
-      <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener">Get a free key</a>
-    </form>
     <div id="message" role="alert" hidden></div>
     <div id="chart"></div>
     <script type="module" src="/src/main.ts"></script>
