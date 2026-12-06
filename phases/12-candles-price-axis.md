@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC1
 - **Discovery:** —
-- **Status:** Planned
+- **Status:** Building
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -11,7 +11,7 @@
 4. Open `/` without `?chart=own` → the current chart still works.
 
 ## Tasks
-- [ ] **T12.1 Horizontal maths: which candles are visible and where** — Covers: F9-AC1
+- [x] **T12.1 Horizontal maths: which candles are visible and where** — Covers: F9-AC1
   - Files: src/chart/Viewport.ts (new), src/chart/PlotArea.ts (new), src/chart/chartLayout.ts (new), src/chart/initialViewport.ts (new), src/chart/initialViewport.test.ts (new), src/chart/indexToX.ts (new), src/chart/indexToX.test.ts (new)
   - Do: `Viewport` = `{from, to, barSpacing}` (`to` exclusive); `PlotArea` = `{left, top, width, height}`; `chartLayout` = `{priceAxisWidth: 70, barSpacing: 8}`; `initialViewport(candleCount, plotWidth)` shows the newest `min(count, floor(plotWidth / barSpacing))` candles; `indexToX(index, viewport, plot)` = candle centre x, the newest half a bar from the right edge.
   - Done when: `npm test -- initialViewport indexToX` passes (500 candles at width 800 → indices 400–499; 20 candles → all; 0 candles → empty; newest x = plot right − 4; each step back 8 px left).
