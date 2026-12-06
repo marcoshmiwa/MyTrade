@@ -19,7 +19,7 @@
   - Files: src/chart/PriceRange.ts (new), src/chart/visiblePriceRange.ts (new), src/chart/visiblePriceRange.test.ts (new), src/chart/priceToY.ts (new), src/chart/priceToY.test.ts (new), src/chart/niceTicks.ts (new), src/chart/niceTicks.test.ts (new)
   - Do: `visiblePriceRange(candles, from, to)` = lowest low and highest high of the visible candles, padded by 10 % of the span (±1 when flat); `priceToY(price, range, plot)` maps `max` to the plot top and `min` to its bottom; `niceTicks(min, max, maxCount)` = multiples of a round step (1, 2, 2.5 or 5 × 10ⁿ) inside `[min, max]`.
   - Done when: `npm test -- visiblePriceRange priceToY niceTicks` passes (candles outside the range ignored; padding; flat range; max → top, min → bottom, middle → centre; 2637–2872 with at most 10 ticks → multiples of 25, reaching within one step of both ends).
-- [ ] **T12.3 Shapes: candles, price axis, last price** — Covers: F9-AC1
+- [x] **T12.3 Shapes: candles, price axis, last price** — Covers: F9-AC1
   - Files: src/chart/Shape.ts (new), src/chart/candleShapes.ts (new), src/chart/candleShapes.test.ts (new), src/chart/priceAxisShapes.ts (new), src/chart/priceAxisShapes.test.ts (new), src/chart/lastPriceShapes.ts (new), src/chart/lastPriceShapes.test.ts (new), src/chart/chartShapes.ts (new), src/chart/chartShapes.test.ts (new)
   - Do:
     - `Shape` = `rect {x, y, width, height, fill}` | `line {x1, y1, x2, y2, color, width, dashed}` | `text {x, y, text, color, align}`.
