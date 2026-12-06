@@ -2,7 +2,7 @@
 - **Milestone:** M2
 - **Covers:** F9-AC4
 - **Discovery:** —
-- **Status:** Building
+- **Status:** Done
 
 ## Demo
 1. Run `npm run dev` with a saved key and open `/?chart=own`.
@@ -20,3 +20,7 @@
   - Done when: `npm test -- PanChart` passes (dragging right by 400 px at 8 px bars shows candles 50 older and renders; dragging left at the newest changes nothing; no candles → no render); `npm test` passes; `npm run build` exits 0; demo screenshots after synthetic drags show older candles and the stop at the first candle.
 
 ## Review
+- **Demo:** 2026-12-06 — passed against the production build with faked Twelve Data (headless Edge, `?chart=own`, synthetic pointer events): a 400 px drag to the right moved the newest visible candle from 27 Nov to early October (50 daily candles); three 1000 px drags stopped with the first candle (July 2025) at the left edge and no empty space. Dragging left at the newest candle is covered by the `PanChart` test. Live-key run: `not run`.
+- **Vulnerability scan:** not needed (no dependency changes).
+- **Notes:**
+  - The drag state (`startX`, `startViewport`) lives in `main.ts`'s listeners, so `PanChart` keeps one method; mouse drag only — touch gestures belong with M5 (installable / mobile).
